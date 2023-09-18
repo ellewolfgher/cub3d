@@ -1,36 +1,5 @@
 #include "../inc/cub3d.h"
 
-void	ft_verify_errors(t_cub *cub)
-{
-	if (ft_walls(cub) == 1)
-		ft_error(cub, "Map not surrounded by 1\n");
-	if (cub->depart == 'x')
-		ft_error(cub, "No player\n");
-	if (cub->indic2 != 6)
-		ft_error(cub, "Wrong F or C character\n");
-	if (cub->multiplayer == 1)
-		ft_error(cub, "More than one player\n");
-	if (cub->blankline == 1)
-		ft_error(cub, "Empty line in the map\n");
-	if (cub->errcharmap == 2)
-		ft_error(cub, "Invalid character in the map\n");
-}
-
-void	ft_error2(t_cub *cub)
-{
-	if (cub->map)
-		free(cub->map);
-	if (cub->s.order)
-		free(cub->s.order);
-	if (cub->s.dist)
-		free(cub->s.dist);
-	if (cub->sxy)
-		free(cub->sxy);
-	if (cub->s.zbuffer)
-		free(cub->s.zbuffer);
-	ft_exit(cub);
-}
-
 void	ft_error(t_cub *cub, char *str)
 {
 	int i;
@@ -55,6 +24,37 @@ void	ft_error(t_cub *cub, char *str)
 			free(cub->map[i]);
 	}
 	ft_error2(cub);
+}
+
+void	ft_error2(t_cub *cub)
+{
+	if (cub->map)
+		free(cub->map);
+	if (cub->s.order)
+		free(cub->s.order);
+	if (cub->s.dist)
+		free(cub->s.dist);
+	if (cub->sxy)
+		free(cub->sxy);
+	if (cub->s.zbuffer)
+		free(cub->s.zbuffer);
+	ft_exit(cub);
+}
+
+void	ft_verify_errors(t_cub *cub)
+{
+	if (ft_walls(cub) == 1)
+		ft_error(cub, "Map not surrounded by 1\n");
+	if (cub->depart == 'x')
+		ft_error(cub, "No player\n");
+	if (cub->indic2 != 6)
+		ft_error(cub, "Wrong F or C character\n");
+	if (cub->multiplayer == 1)
+		ft_error(cub, "More than one player\n");
+	if (cub->blankline == 1)
+		ft_error(cub, "Empty line in the map\n");
+	if (cub->errcharmap == 2)
+		ft_error(cub, "Invalid character in the map\n");
 }
 
 int		ft_exit(t_cub *cub)

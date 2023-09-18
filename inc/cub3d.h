@@ -84,7 +84,6 @@ typedef struct		s_ray
 	double			movespeed;
 	double			rotspeed;
 	int				x;
-	//int				//texture;
 }					t_ray;
 
 typedef struct		s_data
@@ -126,7 +125,6 @@ typedef struct		s_cub
 	char			depart;
 	int				dx;
 	int				dy;
-	//int				//indic;
 	int				indic2;
 	int				indic3;
 	int				save;
@@ -147,8 +145,6 @@ typedef struct		s_cub
 	t_sprite		s;
 	t_sprxy			*sxy;
 }					t_cub;
-
-//	GNL
 
 int		ft_atoi2(const char *str, t_cub *cub);
 int		ft_atoi3(const char *str, t_cub *cub);

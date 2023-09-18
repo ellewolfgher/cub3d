@@ -61,27 +61,14 @@ int		ft_walls_util(char *str)
 	return (0);
 }
 
-void	ft_init(t_cub *cub)
+void	ft_swap(t_cub *cub)
 {
-	cub->no = NULL;
-	cub->so = NULL;
-	cub->we = NULL;
-	cub->ea = NULL;
-	cub->sp = NULL;
-	cub->f = -1;
-	cub->c = -1;
-	cub->rx = 0;
-	cub->ry = 0;
-	cub->nblines = 0;
-	cub->sizeline = 0;
-	cub->map = NULL;
-	cub->dx = 0;
-	cub->dy = 0;
-	cub->multiplayer = 0;
-	cub->blankline = 0;
-	cub->insidemap = 0;
-	cub->count = 0;
-	cub->sum = 0;
-	cub->errcharmap = 0;
-	ft_init_map(cub);
+	void *tmp;
+
+	tmp = cub->data.img;
+	cub->data.img = cub->data.img2;
+	cub->data.img2 = tmp;
+	tmp = cub->data.addr;
+	cub->data.addr = cub->data.addr2;
+	cub->data.addr2 = tmp;
 }

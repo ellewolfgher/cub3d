@@ -1,33 +1,5 @@
 #include "../inc/cub3d.h"
 
-void	ft_header(t_cub *cub, int fd)
-{
-	int	tmp;
-
-	write(fd, "BM", 2);
-	tmp = 14 + 40 + 4 * cub->rx * cub->ry;
-	write(fd, &tmp, 4);
-	tmp = 0;
-	write(fd, &tmp, 2);
-	write(fd, &tmp, 2);
-	tmp = 54;
-	write(fd, &tmp, 4);
-	tmp = 40;
-	write(fd, &tmp, 4);
-	write(fd, &cub->rx, 4);
-	write(fd, &cub->ry, 4);
-	tmp = 1;
-	write(fd, &tmp, 2);
-	write(fd, &cub->data.bits_per_pixel, 2);
-	tmp = 0;
-	write(fd, &tmp, 4);
-	write(fd, &tmp, 4);
-	write(fd, &tmp, 4);
-	write(fd, &tmp, 4);
-	write(fd, &tmp, 4);
-	write(fd, &tmp, 4);
-}
-
 void	ft_save(t_cub *cub)
 {
 	int	fd;
@@ -68,17 +40,30 @@ int		ft_check_save(char *str)
 		return (0);
 }
 
-int		ft_nb_comma(const char *str)
+void	ft_header(t_cub *cub, int fd)
 {
-	int	i;
-	int	j;
+	int	tmp;
 
-	i = -1;
-	j = 0;
-	while (str[++i])
-	{
-		if (str[i] == ',')
-			j++;
-	}
-	return (j);
+	write(fd, "BM", 2);
+	tmp = 14 + 40 + 4 * cub->rx * cub->ry;
+	write(fd, &tmp, 4);
+	tmp = 0;
+	write(fd, &tmp, 2);
+	write(fd, &tmp, 2);
+	tmp = 54;
+	write(fd, &tmp, 4);
+	tmp = 40;
+	write(fd, &tmp, 4);
+	write(fd, &cub->rx, 4);
+	write(fd, &cub->ry, 4);
+	tmp = 1;
+	write(fd, &tmp, 2);
+	write(fd, &cub->data.bits_per_pixel, 2);
+	tmp = 0;
+	write(fd, &tmp, 4);
+	write(fd, &tmp, 4);
+	write(fd, &tmp, 4);
+	write(fd, &tmp, 4);
+	write(fd, &tmp, 4);
+	write(fd, &tmp, 4);
 }

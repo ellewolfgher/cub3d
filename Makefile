@@ -1,19 +1,19 @@
-SRC =	parsing.c \
-		parsing_texture.c \
-		parsing_map.c \
-		parsing_utils.c \
-		keys_draw.c \
-		raycasting_init.c \
-		raycasting_utils.c \
-		raycasting_move.c \
-		raycasting.c \
-		sprites.c \
-		errors.c \
-		save.c \
-		get_next_line.c \
-		get_next_line_utils.c \
-		init.c \
-		main.c
+SRC =	ft_errors.c \
+		ft_gnl_utils.c \
+		ft_gnl.c \
+		ft_init_2.c \
+		ft_init.c \
+		ft_keys.c \
+		ft_parsing_map.c \
+		ft_parsing.c \
+		ft_raycast_more.c \
+		ft_raycast.c \
+		ft_raycast_moves.c \
+		ft_sprites.c \
+		ft_utils_2.c \
+		ft_utils_save.c \
+		ft_utils.c \
+		main.c		
 
 NAME = Cub3D
 

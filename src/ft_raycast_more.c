@@ -70,14 +70,22 @@ void	ft_drawstartend(t_cub *cub)
 		cub->ray.drawend = cub->ry - 1;
 }
 
-void	ft_swap(t_cub *cub)
+int		ft_color_column(t_cub *cub)
 {
-	void *tmp;
+	int j;
+	int i;
 
-	tmp = cub->data.img;
-	cub->data.img = cub->data.img2;
-	cub->data.img2 = tmp;
-	tmp = cub->data.addr;
-	cub->data.addr = cub->data.addr2;
-	cub->data.addr2 = tmp;
+	j = -1;
+	cub->ray.drawend = cub->ry - cub->ray.drawstart;
+	i = cub->ray.drawend;
+	while (++j < cub->ray.drawstart)
+		cub->data.addr[j * cub->data.line_length / 4 +
+			cub->ray.x] = cub->c;
+	if (j <= cub->ray.drawend)
+		ft_draw_texture(cub, cub->ray.x, j);
+	j = i;
+	while (++j < cub->ry)
+		cub->data.addr[j * cub->data.line_length / 4 +
+			cub->ray.x] = cub->f;
+	return (0);
 }
