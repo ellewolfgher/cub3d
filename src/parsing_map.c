@@ -27,10 +27,9 @@ int		ft_walls(t_cub *cub)
 
 int		ft_copy_map(char *str, t_cub *cub)
 {
-	static int	i;
+	static int	i = 0;
 	int			j;
 
-	i = 0;
 	j = 0;
 	cub->map[i] = NULL;
 	if (!(cub->map[i] = malloc(sizeof(char) * cub->sizeline + 1)))
@@ -85,12 +84,10 @@ int		ft_valid_map(char *str, t_cub *cub)
 void	ft_map(char *str, t_cub *cub)
 {
 	int			i;
-	static int	snblines;
-	static int	ssizeline;
+	static int	snblines = 0;
+	static int	ssizeline = 0;
 
-	i = 0;	
-	snblines = 0;
-	ssizeline = 0;
+	i = 0;
 	if (ft_valid_map(str, cub) == 1)
 	{
 		if (cub->f == -1 || cub->c == -1 || cub->no == NULL ||

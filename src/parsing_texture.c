@@ -86,10 +86,9 @@ int		ft_path_texture(char *str, char **text, t_cub *cub, int j)
 void	ft_texture(char *str, t_cub *cub)
 {
 	int			i;
-	static int	j;
+	static int	j = 0;
 
 	i = 0;
-	j = 0;
 	if (str[i] == 'S' && str[i + 1] == 'O')
 		ft_path_texture(str, &cub->no, cub, 2);
 	else if (str[i] == 'N' && str[i + 1] == 'O')
