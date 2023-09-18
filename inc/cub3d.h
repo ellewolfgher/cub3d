@@ -1,0 +1,219 @@
+#ifndef _CUB3D_H
+# define _CUB3D_H
+
+# include <stdlib.h>
+# include <unistd.h>
+# include <stdio.h>
+# include <sys/types.h>
+# include <sys/stat.h>
+# include <fcntl.h>
+# include <string.h>
+# include <math.h>
+# include "../minilibx-linux/mlx.h"
+
+# define ROTATE_LEFT	65361
+# define ROTATE_RIGHT	65363
+# define FORWARD_W		119
+# define BACK_S			115
+# define RIGHT_D		100
+# define LEFT_A			97
+# define BUFFER_SIZE	4096
+
+typedef struct		s_sprxy
+{
+	double			x;
+	double			y;
+}					t_sprxy;
+
+typedef struct		s_sprite
+{
+	int				nbspr;
+	int				*order;
+	double			*dist;
+	double			spritex;
+	double			spritey; 
+	double			invdet; //inverse of a determinant
+	double			transformx;
+	double			transformy;
+	int				spritescreenx;
+	int				spriteheight;
+	int				drawstartx;
+	int				drawstarty;
+	int				drawendy;
+	int				drawendx;
+	int				spritewidth;
+	double			*zbuffer;
+}					t_sprite;
+
+typedef struct		s_texture
+{
+	int				texdir;
+	double			wallx;
+	int				texx;
+	int				texy;
+	double			step;
+	double			texpos;
+}					t_texture;
+
+typedef struct		s_ray
+{
+	double			posx;
+	double			posy;
+	double			dirx;
+	double			diry;
+	double			planx;
+	double			plany;
+	double			raydirx;
+	double			raydiry;
+	double			camerax;
+	int				mapx;
+	int				mapy;
+	double			sidedistx;
+	double			sidedisty;
+	double			deltadistx;
+	double			deltadisty;
+
+	int				stepx;
+	int				stepy;
+	int				hit;
+	int				side;
+	double			perwalldist;
+	int				lineheight;
+	int				drawstart;
+	int				drawend;
+	double			movespeed;
+	double			rotspeed;
+	int				x;
+	//int				//texture;
+}					t_ray;
+
+typedef struct		s_data
+{
+	void			*mlx_ptr;
+	void			*mlx_win;
+	void			*img;
+	int				*addr;
+	int				bits_per_pixel;
+	int				line_length;
+	int				endian;
+	int				forward;
+	int				back;
+	int				left;
+	int				right;
+	int				rotate_left;
+	int				rotate_right;
+	int				width;
+	int				height;
+	void			*img2;
+	int				*addr2;
+}					t_data;
+
+typedef struct		s_cub
+{
+	int				rx;
+	int				ry;
+	int				i;
+	int				f;
+	int				c;
+	char			*no;
+	char			*so;
+	char			*we;
+	char			*ea;
+	char			*sp;
+	int				nblines;
+	int				sizeline;
+	char			**map;
+	char			depart;
+	int				dx;
+	int				dy;
+	//int				//indic;
+	int				indic2;
+	int				indic3;
+	int				save;
+	int				screenx;
+	int				screeny;
+	int				err;
+	int				multiplayer;
+	int				blankline;
+	int				insidemap;
+	int				count;
+	int				count2;
+	int				sum;
+	int				errcharmap;
+	t_data			texture[5];
+	t_data			data;
+	t_ray			ray;
+	t_texture		t;
+	t_sprite		s;
+	t_sprxy			*sxy;
+}					t_cub;
+
+//	GNL
+
+int		ft_atoi2(const char *str, t_cub *cub);
+int		ft_atoi3(const char *str, t_cub *cub);
+void	ft_atoi3_check(const char *str, t_cub *cub);
+void	ft_calc(t_cub *cub, int i);
+int		ft_charinstr(char *str, char c);
+int		ft_check(char *str);
+int		ft_check_save(char *str);
+int		ft_color_column(t_cub *cub);
+void	ft_color_resolution(char **str, t_cub *cub);
+int		ft_copy(char **line, char **buff);
+int		ft_copy_map(char *str, t_cub *cub);
+int		ft_cub(char *str, t_cub *cub);
+int		ft_depart(char c, t_cub *cub, int i, int j);
+void	ft_dist_order(t_cub *cub);
+void	ft_dist_order2(t_cub *cub);
+void	ft_draw_spr(t_cub *cub, int y, int texx, int stripe);
+void	ft_draw_texture(t_cub *cub, int x, int y);
+void	ft_drawstartend(t_cub *cub);
+int		ft_emptyline(char *str);
+int		ft_eof(int ret, char **buff, char **line);
+void	ft_error(t_cub *cub, char *str);
+void	ft_error2(t_cub *cub);
+int		ft_exit(t_cub *cub);
+void	ft_forward_back(t_cub *cub);
+int		ft_free_buff(char **buff, t_cub *cub);
+void	ft_get_texture(t_cub *cub);
+void	ft_get_texture_adress(t_cub *cub);
+void	ft_header(t_cub *cub, int fd);
+void	ft_init(t_cub *cub);
+void	ft_init_dir(t_cub *cub);
+void	ft_init_map(t_cub *cub);
+void	ft_init_ray(t_cub *cub);
+void	ft_init_ray2(t_cub *cub);
+void	ft_init_ray3(t_cub *cub);
+void	ft_init_sprite(t_cub *cub);
+void	ft_init_sprite2(t_cub *cub, int i, int j, int k);
+void	ft_init_texture(t_cub *cub);
+void	ft_ippray(t_cub *cub);
+int		ft_key_press(int keycode, t_cub *cub);
+int		ft_key_release(int keycode, t_cub *cub);
+void	ft_left_right(t_cub *cub);
+void	ft_map(char *str, t_cub *cub);
+int		ft_mlx(t_cub *cub);
+int		ft_nb_comma(const char *str);
+int		ft_parse_map(char *file, t_cub *cub);
+void	ft_parsing(char *file, t_cub *cub);
+int		ft_path_texture(char *str, char **text, t_cub *cub, int j);
+int		ft_raycasting(t_cub *cub);
+void	ft_rotate_left(t_cub *cub, double olddirx);
+void	ft_rotate_right_left(t_cub *cub);
+void	ft_save(t_cub *cub);
+void	ft_sprite(t_cub *cub);
+void	ft_stepsidedist(t_cub *cub);
+char	*ft_strjoin(char *s1, char *s2);
+int		ft_strlen(char *str);
+int		ft_strlen_dot(char *str);
+char	*ft_subbuff(char *buff, int start, int len);
+char	*ft_substr(char const *s, unsigned int start, size_t len);
+void	ft_swap(t_cub *cub);
+void	ft_texture(char *str, t_cub *cub);
+int		ft_valid_map(char *str, t_cub *cub);
+void	ft_verify_errors(t_cub *cub);
+int		ft_walls(t_cub *cub);
+int		ft_walls_util(char *str);
+int		get_next_line(int fd, char **line, t_cub *cub);
+
+#endif
