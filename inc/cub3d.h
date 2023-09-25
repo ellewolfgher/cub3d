@@ -1,5 +1,17 @@
-#ifndef _CUB3D_H
-# define _CUB3D_H
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   cub3d.h                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ewolfghe <ewolfghe@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2023/09/25 11:37:11 by ewolfghe          #+#    #+#             */
+/*   Updated: 2023/09/25 11:38:37 by ewolfghe         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#ifndef CUB3D_H
+# define CUB3D_H
 
 # include <stdlib.h>
 # include <unistd.h>
@@ -19,20 +31,20 @@
 # define LEFT_A			97
 # define BUFFER_SIZE	4096
 
-typedef struct		s_sprxy
+typedef struct s_sprxy
 {
 	double			x;
 	double			y;
 }					t_sprxy;
 
-typedef struct		s_sprite
+typedef struct s_sprite
 {
 	int				nbspr;
 	int				*order;
 	double			*dist;
 	double			spritex;
-	double			spritey; 
-	double			invdet; //inverse of a determinant
+	double			spritey;
+	double			invdet;
 	double			transformx;
 	double			transformy;
 	int				spritescreenx;
@@ -45,7 +57,7 @@ typedef struct		s_sprite
 	double			*zbuffer;
 }					t_sprite;
 
-typedef struct		s_texture
+typedef struct s_texture
 {
 	int				texdir;
 	double			wallx;
@@ -55,7 +67,7 @@ typedef struct		s_texture
 	double			texpos;
 }					t_texture;
 
-typedef struct		s_ray
+typedef struct s_ray
 {
 	double			posx;
 	double			posy;
@@ -86,7 +98,7 @@ typedef struct		s_ray
 	int				x;
 }					t_ray;
 
-typedef struct		s_data
+typedef struct s_data
 {
 	void			*mlx_ptr;
 	void			*mlx_win;
@@ -107,7 +119,7 @@ typedef struct		s_data
 	int				*addr2;
 }					t_data;
 
-typedef struct		s_cub
+typedef struct s_cub
 {
 	int				rx;
 	int				ry;
