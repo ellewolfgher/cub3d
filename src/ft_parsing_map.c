@@ -6,13 +6,13 @@
 /*   By: ewolfghe <ewolfghe@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:08:00 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/09/25 11:33:30 by ewolfghe         ###   ########.fr       */
+/*   Updated: 2023/09/25 11:49:43 by ewolfghe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../inc/cub3d.h"
 
-int	ft_parse_map(char *file, t_cub *cub)
+int	ft_parse_map(char *file, t_cub *cub) //Normi: Too many lines
 {
 	int			fd;
 	int			ret;
@@ -21,7 +21,8 @@ int	ft_parse_map(char *file, t_cub *cub)
 	ret = 1;
 	str = NULL;
 	fd = open(file, O_RDONLY);
-	if (!(cub->map = malloc(sizeof(char*) * cub->nblines))) //Normi: Assignment in control structure
+	cub->map = malloc(sizeof(char *) * cub->nblines);
+	if (!cub->map)
 		return (0);
 	while (ret != 0)
 	{
@@ -54,7 +55,8 @@ void	ft_map(char *str, t_cub *cub)
 				|| cub->so == NULL || cub->we == NULL \
 				|| cub->ea == NULL || cub->sp == NULL)
 			cub->err = 2;
-		if ((i = ft_strlen(str)) > ssizeline) //Normi: Assignment in control structure
+		i = ft_strlen(str);
+		if (i > ssizeline)
 			ssizeline = i;
 		snblines = snblines + 1;
 	}
@@ -95,8 +97,8 @@ int	ft_copy_map(char *str, t_cub *cub)
 	int			j;
 
 	j = 0;
-	cub->map[i] = NULL;
-	if (!(cub->map[i] = malloc(sizeof(char) * cub->sizeline + 1))) //Normi: Assignment in control structure
+	cub->map[i] = malloc(sizeof(char) * cub->sizeline + 1);
+	if (!cub->map[i])
 		return (0);
 	while (str[j] != '\0')
 	{

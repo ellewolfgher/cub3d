@@ -6,7 +6,7 @@
 /*   By: ewolfghe <ewolfghe@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:08:03 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/09/25 11:31:54 by ewolfghe         ###   ########.fr       */
+/*   Updated: 2023/09/25 11:52:16 by ewolfghe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,7 +89,7 @@ void	ft_texture(char *str, t_cub *cub)
 	j++;
 }
 
-int	ft_path_texture(char *str, char **text, t_cub *cub, int j)
+int	ft_path_texture(char *str, char **text, t_cub *cub, int j) //Normi: 25 lines
 {
 	cub->count2 = 0;
 	if (*text != NULL)
@@ -106,7 +106,8 @@ int	ft_path_texture(char *str, char **text, t_cub *cub, int j)
 			cub->err = 2;
 		j++;
 	}
-	if (!(*text = (char *)(malloc(sizeof(char) * (ft_strlen_dot(str) + 1))))) //Normi: Assignment in control structure
+	*text = (char *)(malloc(sizeof(char) * (ft_strlen_dot(str) + 1)));
+	if (!*text)
 		cub->err = 2;
 	while (str[j] != '\0')
 	{

@@ -6,7 +6,7 @@
 /*   By: ewolfghe <ewolfghe@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:07:53 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/09/25 11:34:49 by ewolfghe         ###   ########.fr       */
+/*   Updated: 2023/09/25 11:43:59 by ewolfghe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,8 @@ void	ft_init_ray(t_cub *cub)
 
 void	ft_init_ray2(t_cub *cub)
 {
-	if (!(cub->s.zbuffer = (double *)malloc(sizeof(double) * cub->rx))) //Normi: Assignment in control structure
+	cub->s.zbuffer = (double *)malloc(sizeof(double) * cub->rx);
+	if (!cub->s.zbuffer)
 		exit(0);
 	cub->data.forward = 0;
 	cub->data.back = 0;

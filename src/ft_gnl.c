@@ -6,13 +6,13 @@
 /*   By: ewolfghe <ewolfghe@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:07:51 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/09/25 11:35:25 by ewolfghe         ###   ########.fr       */
+/*   Updated: 2023/09/25 11:43:00 by ewolfghe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../inc/cub3d.h"
 
-int	get_next_line(int fd, char **line, t_cub *cub)
+int	get_next_line(int fd, char **line, t_cub *cub) //Normi: 25 lines
 {
 	static char	*buff = NULL;
 	int			ret;
@@ -30,7 +30,8 @@ int	get_next_line(int fd, char **line, t_cub *cub)
 	if (!buff)
 		if (!(buff = malloc(sizeof(char) * BUFFER_SIZE + 1))) //Normi: Assignment in control structure
 			return (-1);
-	while ((ret = read(fd, buff, BUFFER_SIZE)) > 0) //Normi: Assignment in control structure
+	ret = read(fd, buff, BUFFER_SIZE);
+	while (ret > 0)
 	{
 		buff[ret] = '\0';
 		if (!ft_copy(line, &buff))
@@ -55,13 +56,14 @@ int	ft_check(char *str)
 	return (-1);
 }
 
-int	ft_copy(char **line, char **buff)
+int	ft_copy(char **line, char **buff) //Normi: 25 lines
 {
 	int		start;
 	char	*temp;
 	char	*line_temp;
 
-	if ((start = ft_check(*buff)) >= 0) //Normi: Assignment in control structure
+	start = ft_check(*buff);
+	if (start >= 0)
 	{
 		temp = ft_substr(*buff, 0, start);
 		line_temp = *line;

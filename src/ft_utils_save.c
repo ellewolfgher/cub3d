@@ -6,7 +6,7 @@
 /*   By: ewolfghe <ewolfghe@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:08:20 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/09/25 11:15:46 by ewolfghe         ###   ########.fr       */
+/*   Updated: 2023/09/25 11:53:13 by ewolfghe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,8 @@ void	ft_save(t_cub *cub)
 	int	y;
 
 	y = cub->ry;
-	if ((fd = open("./image.bmp", O_CREAT | O_RDWR)) == -1) // Normi: Assignment in control structure
+	fd = open("./image.bmp", O_CREAT | O_RDWR);
+	if (fd == -1)
 		ft_error(cub, "Unable to create .bmp\n");
 	ft_header(cub, fd);
 	while (y >= 0)
