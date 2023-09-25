@@ -6,7 +6,7 @@
 /*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:08:03 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/09/25 20:16:18 by kmatos-s         ###   ########.fr       */
+/*   Updated: 2023/09/25 20:40:19 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,14 +28,14 @@ void	ft_parsing(char *file, t_cub *cub)
 	while (ret != 0)
 	{
 		ret = get_next_line(fd, &str, cub);
-		if (cub->err == 2)
-			ft_error(cub, "Parsing error detected\n");
 		ft_color_resolution(&str, cub);
 		ft_texture(str, cub);
 		ft_map(str, cub);
 		free(str);
 	}
 	close(fd);
+	if (!ft_has_texture_paths(cub) || !ft_has_colors(cub))
+		ft_error(cub, "Parsing error detected\n");
 	if (cub->sizeline == 0 || cub->nblines == 0)
 		ft_error(cub, "Map missing\n");
 	ft_parse_map(file, cub);
