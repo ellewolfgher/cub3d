@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ewolfghe <ewolfghe@student.42.fr>          +#+  +:+       +#+        */
+/*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:08:25 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/09/25 11:13:12 by ewolfghe         ###   ########.fr       */
+/*   Updated: 2023/09/25 19:55:55 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ int	main(int argc, char **argv)
 		ft_cub(argv[1], &cub);
 	}
 	else
-		write(1, "Error\nInvalid arguments\n", 30);
+		write(1, "Error\nInvalid arguments\n", 25);
 }
 
 int	ft_cub(char *str, t_cub *cub)

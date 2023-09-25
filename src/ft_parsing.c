@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_parsing.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ewolfghe <ewolfghe@student.42.fr>          +#+  +:+       +#+        */
+/*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:08:03 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/09/25 11:52:16 by ewolfghe         ###   ########.fr       */
+/*   Updated: 2023/09/25 20:16:18 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,7 +83,7 @@ void	ft_texture(char *str, t_cub *cub)
 	else if (str[i] == 'S' && str[i + 1] != 'O')
 		ft_path_texture(str, &cub->sp, cub, 1);
 	else if (str[0] != 'N' && str[0] != 'S' && str[0] != 'W' && str[0] != 'E' \
-			&& str[0] != 'R' && str[0] != 'F' && str[0] != 'C' \
+			&& str[0] != 'F' && str[0] != 'C' \
 			&& str[0] > 65 && str[0] < 122)
 		cub->err = 2;
 	j++;
@@ -125,23 +125,7 @@ void	ft_color_resolution(char **str, t_cub *cub)
 
 	i = 0;
 	cub->i = 1;
-	if (cub->sizeline > 0 && (cub->no == NULL || cub->so == NULL \
-			|| cub->we == NULL || cub->ea == NULL || cub->sp == NULL))
-		cub->err = 2;
-	if ((cub->no != NULL || cub->so != NULL || cub->we != NULL \
-			|| cub->ea != NULL || cub->sp != NULL) && (cub->rx == 0 \
-			|| cub->ry == 0))
-		cub->err = 2;
-	if (*str[i] == 'R')
-	{
-		if (cub->rx != 0 && cub->ry != 0)
-			cub->err = 2;
-		cub->rx = ft_atoi2(*str, cub);
-		cub->ry = ft_atoi2(*str, cub);
-		if (ft_atoi2(*str, cub) > 0 || cub->rx == 0 || cub->ry == 0)
-			cub->err = 2;
-	}
-	else if (*str[i] == 'F')
+	if (*str[i] == 'F')
 		cub->f = ft_atoi3(*str, cub);
 	else if (*str[i] == 'C')
 		cub->c = ft_atoi3(*str, cub);
