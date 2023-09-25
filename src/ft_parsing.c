@@ -6,7 +6,7 @@
 /*   By: ewolfghe <ewolfghe@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:08:03 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/09/25 11:08:04 by ewolfghe         ###   ########.fr       */
+/*   Updated: 2023/09/25 11:31:54 by ewolfghe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,9 +20,9 @@ void	ft_parsing(char *file, t_cub *cub)
 
 	ret = 1;
 	str = NULL;
-	if ((fd = open(file, O_DIRECTORY)) != -1)
+	if ((fd = open(file, O_DIRECTORY)) != -1) //identifier "O_DIRECTORY" is undefined
 		ft_error(cub, "Invalid: is a directory\n");
-	if ((fd = open(file, O_RDONLY)) == -1)
+	if ((fd = open(file, O_RDONLY)) == -1) //Normi: Assignment in control structure
 		ft_error(cub, "Invalid .cub file\n");
 	cub->err = 0;
 	while (ret != 0)
@@ -41,9 +41,9 @@ void	ft_parsing(char *file, t_cub *cub)
 	ft_parse_map(file, cub);
 }
 
-int		ft_walls(t_cub *cub)
+int	ft_walls(t_cub *cub)
 {
-	int i;
+	int	i;
 
 	i = 0;
 	while (i < cub->nblines)
@@ -82,14 +82,14 @@ void	ft_texture(char *str, t_cub *cub)
 		ft_path_texture(str, &cub->ea, cub, 2);
 	else if (str[i] == 'S' && str[i + 1] != 'O')
 		ft_path_texture(str, &cub->sp, cub, 1);
-	else if (str[0] != 'N' && str[0] != 'S' && str[0] != 'W' && str[0] != 'E'
-			&& str[0] != 'R' && str[0] != 'F' && str[0] != 'C'
+	else if (str[0] != 'N' && str[0] != 'S' && str[0] != 'W' && str[0] != 'E' \
+			&& str[0] != 'R' && str[0] != 'F' && str[0] != 'C' \
 			&& str[0] > 65 && str[0] < 122)
 		cub->err = 2;
 	j++;
 }
 
-int		ft_path_texture(char *str, char **text, t_cub *cub, int j)
+int	ft_path_texture(char *str, char **text, t_cub *cub, int j)
 {
 	cub->count2 = 0;
 	if (*text != NULL)
@@ -97,7 +97,7 @@ int		ft_path_texture(char *str, char **text, t_cub *cub, int j)
 		cub->err = 2;
 		return (0);
 	}
-	if (ft_charinstr(str, '.') == 0 || ft_charinstr(str, '/') == 0
+	if (ft_charinstr(str, '.') == 0 || ft_charinstr(str, '/') == 0 \
 			|| ft_strlen_dot(str) <= 2)
 		cub->err = 2;
 	while (str[j] != '.')
@@ -106,7 +106,7 @@ int		ft_path_texture(char *str, char **text, t_cub *cub, int j)
 			cub->err = 2;
 		j++;
 	}
-	if (!(*text = (char *)(malloc(sizeof(char) * (ft_strlen_dot(str) + 1)))))
+	if (!(*text = (char *)(malloc(sizeof(char) * (ft_strlen_dot(str) + 1))))) //Normi: Assignment in control structure
 		cub->err = 2;
 	while (str[j] != '\0')
 	{
@@ -124,12 +124,12 @@ void	ft_color_resolution(char **str, t_cub *cub)
 
 	i = 0;
 	cub->i = 1;
-	if (cub->sizeline > 0 && (cub->no == NULL || cub->so == NULL ||
-				cub->we == NULL || cub->ea == NULL || cub->sp == NULL))
+	if (cub->sizeline > 0 && (cub->no == NULL || cub->so == NULL \
+			|| cub->we == NULL || cub->ea == NULL || cub->sp == NULL))
 		cub->err = 2;
-	if ((cub->no != NULL || cub->so != NULL || cub->we != NULL ||
-				cub->ea != NULL || cub->sp != NULL) && (cub->rx == 0
-				|| cub->ry == 0))
+	if ((cub->no != NULL || cub->so != NULL || cub->we != NULL \
+			|| cub->ea != NULL || cub->sp != NULL) && (cub->rx == 0 \
+			|| cub->ry == 0))
 		cub->err = 2;
 	if (*str[i] == 'R')
 	{

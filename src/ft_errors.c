@@ -6,7 +6,7 @@
 /*   By: ewolfghe <ewolfghe@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:07:17 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/09/25 11:07:18 by ewolfghe         ###   ########.fr       */
+/*   Updated: 2023/09/25 11:09:15 by ewolfghe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 void	ft_error(t_cub *cub, char *str)
 {
-	int i;
+	int	i;
 
 	i = -1;
 	cub->indic3 = 1;
@@ -69,7 +69,7 @@ void	ft_verify_errors(t_cub *cub)
 		ft_error(cub, "Invalid character in the map\n");
 }
 
-int		ft_exit(t_cub *cub)
+int	ft_exit(t_cub *cub)
 {
 	if (cub->indic3 == 0)
 		ft_error(cub, "Jk\n");

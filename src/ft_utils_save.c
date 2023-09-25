@@ -6,7 +6,7 @@
 /*   By: ewolfghe <ewolfghe@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:08:20 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/09/25 11:08:21 by ewolfghe         ###   ########.fr       */
+/*   Updated: 2023/09/25 11:15:46 by ewolfghe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ void	ft_save(t_cub *cub)
 	int	y;
 
 	y = cub->ry;
-	if ((fd = open("./image.bmp", O_CREAT | O_RDWR)) == -1)
+	if ((fd = open("./image.bmp", O_CREAT | O_RDWR)) == -1) // Normi: Assignment in control structure
 		ft_error(cub, "Unable to create .bmp\n");
 	ft_header(cub, fd);
 	while (y >= 0)
@@ -37,15 +37,15 @@ void	ft_save(t_cub *cub)
 	ft_error(cub, "Jk --save ok\n");
 }
 
-int		ft_check_save(char *str)
+int	ft_check_save(char *str)
 {
 	int	i;
 
 	i = 0;
 	while (str[i])
 		i++;
-	if (str[i - 1] == 'e' && str[i - 2] == 'v' && str[i - 3] == 'a' &&
-		str[i - 4] == 's' && str[i - 5] == '-' && str[i - 6] == '-'
+	if (str[i - 1] == 'e' && str[i - 2] == 'v' && str[i - 3] == 'a' \
+		&& str[i - 4] == 's' && str[i - 5] == '-' && str[i - 6] == '-' \
 		&& ft_strlen(str) < 7)
 		return (1);
 	else

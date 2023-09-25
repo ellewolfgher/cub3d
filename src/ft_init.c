@@ -6,7 +6,7 @@
 /*   By: ewolfghe <ewolfghe@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:07:55 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/09/25 11:07:56 by ewolfghe         ###   ########.fr       */
+/*   Updated: 2023/09/25 11:34:07 by ewolfghe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,8 +78,8 @@ void	ft_init_dir(t_cub *cub)
 
 void	ft_init_sprite(t_cub *cub)
 {
-	int i;
-	int j;
+	int	i;
+	int	j;
 
 	i = -1;
 	cub->s.nbspr = 0;
@@ -93,11 +93,11 @@ void	ft_init_sprite(t_cub *cub)
 				cub->s.nbspr += 1;
 		}
 	}
-	if (!(cub->sxy = (t_sprxy *)malloc(sizeof(t_sprxy) * cub->s.nbspr)))
+	if (!(cub->sxy = (t_sprxy *)malloc(sizeof(t_sprxy) * cub->s.nbspr))) //Normi: Assignment in control structure
 		ft_error(cub, "Malloc sxy*");
-	if (!(cub->s.order = (int *)malloc(sizeof(int) * cub->s.nbspr)))
+	if (!(cub->s.order = (int *)malloc(sizeof(int) * cub->s.nbspr))) //Normi: Assignment in control structure
 		ft_error(cub, "Malloc s.order*");
-	if (!(cub->s.dist = (double *)malloc(sizeof(double) * cub->s.nbspr)))
+	if (!(cub->s.dist = (double *)malloc(sizeof(double) * cub->s.nbspr))) //Normi: Assignment in control structure
 		ft_error(cub, "Malloc s.dist*");
 	ft_init_sprite2(cub, 0, 0, 0);
 	ft_mlx(cub);

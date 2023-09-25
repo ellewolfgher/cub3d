@@ -6,15 +6,15 @@
 /*   By: ewolfghe <ewolfghe@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:08:25 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/09/25 11:08:26 by ewolfghe         ###   ########.fr       */
+/*   Updated: 2023/09/25 11:13:12 by ewolfghe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../inc/cub3d.h"
 
-int		main(int argc, char **argv)
+int	main(int argc, char **argv)
 {
-	t_cub cub;
+	t_cub	cub;
 
 	cub.save = 0;
 	ft_init(&cub);
@@ -28,7 +28,7 @@ int		main(int argc, char **argv)
 		write(1, "Error\nInvalid arguments\n", 30);
 }
 
-int		ft_cub(char *str, t_cub *cub)
+int	ft_cub(char *str, t_cub *cub)
 {
 	int			i;
 
@@ -51,25 +51,25 @@ int		ft_cub(char *str, t_cub *cub)
 	return (0);
 }
 
-int		ft_mlx(t_cub *cub)
+int	ft_mlx(t_cub *cub)
 {
 	ft_init_ray2(cub);
-	if (!(cub->data.mlx_ptr = mlx_init()))
+	if (!(cub->data.mlx_ptr = mlx_init())) //Normi: Assigment in control structure
 		ft_error(cub, "Mlx init impossible\n");
 	mlx_get_screen_size(cub->data.mlx_ptr, &cub->screenx, &cub->screeny);
-	cub->rx = (cub->rx > cub->screenx) ? cub->screenx : cub->rx;
-	cub->ry = (cub->ry > cub->screeny) ? cub->screeny : cub->ry;
+	cub->rx = (cub->rx > cub->screenx) ? cub->screenx : cub->rx; //Normi: operator in control structure
+	cub->ry = (cub->ry > cub->screeny) ? cub->screeny : cub->ry; //Normi: operator in control structure
 	ft_get_texture(cub);
 	cub->data.img = mlx_new_image(cub->data.mlx_ptr, cub->rx, cub->ry);
-	cub->data.addr = (int *)mlx_get_data_addr(cub->data.img, &cub->data.
-			bits_per_pixel, &cub->data.line_length, &cub->data.endian);
+	cub->data.addr = (int *)mlx_get_data_addr(cub->data.img, \
+		&cub->data.bits_per_pixel, &cub->data.line_length, &cub->data.endian);
 	if (cub->save == 1)
 		ft_raycasting(cub);
 	cub->data.mlx_win = mlx_new_window(cub->data.mlx_ptr, cub->rx,
 			cub->ry, "Cub3D!");
 	cub->data.img2 = mlx_new_image(cub->data.mlx_ptr, cub->rx, cub->ry);
-	cub->data.addr2 = (int *)mlx_get_data_addr(cub->data.img2, &cub->
-			data.bits_per_pixel, &cub->data.line_length, &cub->data.endian);
+	cub->data.addr2 = (int *)mlx_get_data_addr(cub->data.img2, \
+		&cub->data.bits_per_pixel, &cub->data.line_length, &cub->data.endian);
 	mlx_hook(cub->data.mlx_win, 33, 1L << 17, ft_exit, cub);
 	mlx_hook(cub->data.mlx_win, 2, 1L << 0, ft_key_press, cub);
 	mlx_loop_hook(cub->data.mlx_ptr, ft_raycasting, cub);

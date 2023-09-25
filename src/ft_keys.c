@@ -6,13 +6,13 @@
 /*   By: ewolfghe <ewolfghe@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:07:58 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/09/25 11:07:59 by ewolfghe         ###   ########.fr       */
+/*   Updated: 2023/09/25 11:33:45 by ewolfghe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../inc/cub3d.h"
 
-int		ft_key_press(int keycode, t_cub *cub)
+int	ft_key_press(int keycode, t_cub *cub)
 {
 	if (keycode == FORWARD_W)
 		cub->data.forward = 1;
@@ -31,7 +31,7 @@ int		ft_key_press(int keycode, t_cub *cub)
 	return (1);
 }
 
-int		ft_key_release(int keycode, t_cub *cub)
+int	ft_key_release(int keycode, t_cub *cub)
 {
 	if (keycode == FORWARD_W)
 		cub->data.forward = 0;

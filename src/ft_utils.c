@@ -6,23 +6,23 @@
 /*   By: ewolfghe <ewolfghe@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:08:23 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/09/25 11:08:24 by ewolfghe         ###   ########.fr       */
+/*   Updated: 2023/09/25 11:14:39 by ewolfghe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../inc/cub3d.h"
 
-int		ft_atoi2(const char *str, t_cub *cub)
+int	ft_atoi2(const char *str, t_cub *cub)
 {
 	int		sum;
 
 	sum = 0;
 	if (str[1] != ' ' || ft_charinstr((char *)str, ',') == 1)
 		cub->err = 2;
-	while (str[cub->i] == ' ' || str[cub->i] == '\t'
-			|| str[cub->i] == ',' || str[cub->i] == '\n'
-			|| str[cub->i] == '\r' || str[cub->i] == '\v'
-			|| str[cub->i] == '\f')
+	while (str[cub->i] == ' ' || str[cub->i] == '\t' \
+		|| str[cub->i] == ',' || str[cub->i] == '\n' \
+		|| str[cub->i] == '\r' || str[cub->i] == '\v'
+		|| str[cub->i] == '\f')
 		cub->i++;
 	if (str[cub->i] == '-' || str[cub->i] == '+')
 		cub->err = 2;
@@ -38,7 +38,7 @@ int		ft_atoi2(const char *str, t_cub *cub)
 	return (sum);
 }
 
-int		ft_atoi3(const char *str, t_cub *cub)
+int	ft_atoi3(const char *str, t_cub *cub)
 {
 	int		verify;
 
@@ -47,8 +47,8 @@ int		ft_atoi3(const char *str, t_cub *cub)
 		cub->err = 2;
 	ft_atoi3_check(str, cub);
 	while (str[cub->i] == ' ' || str[cub->i] == '\t' || str[cub->i]
-			== ',' || str[cub->i] == '\n' || str[cub->i] == '\r'
-			|| str[cub->i] == '\v' || str[cub->i] == '\f')
+		== ',' || str[cub->i] == '\n' || str[cub->i] == '\r' \
+		|| str[cub->i] == '\v' || str[cub->i] == '\f')
 	{
 		cub->i++;
 		verify = 0;
@@ -68,8 +68,8 @@ int		ft_atoi3(const char *str, t_cub *cub)
 
 void	ft_atoi3_check(const char *str, t_cub *cub)
 {
-	int i;
-	int j;
+	int	i;
+	int	j;
 
 	i = 0;
 	j = 0;
@@ -94,23 +94,23 @@ void	ft_atoi3_check(const char *str, t_cub *cub)
 		cub->err = 2;
 }
 
-int		ft_emptyline(char *str)
+int	ft_emptyline(char *str)
 {
-	int i;
+	int	i;
 
 	i = 0;
 	while (str[i])
 	{
-		if (str[i] != '\t' && str[i] != ' ' && str[i] != '\0' &&
-				str[i] != '\n' && str[i] != '\r' && str[i] != '\v'
-				&& str[i] != '\f')
+		if (str[i] != '\t' && str[i] != ' ' && str[i] != '\0' \
+			&& str[i] != '\n' && str[i] != '\r' && str[i] != '\v' \
+			&& str[i] != '\f')
 			return (1);
 		i++;
 	}
 	return (0);
 }
 
-int		ft_nb_comma(const char *str)
+int	ft_nb_comma(const char *str)
 {
 	int	i;
 	int	j;

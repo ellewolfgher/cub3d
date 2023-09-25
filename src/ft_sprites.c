@@ -6,7 +6,7 @@
 /*   By: ewolfghe <ewolfghe@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:08:14 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/09/25 11:08:15 by ewolfghe         ###   ########.fr       */
+/*   Updated: 2023/09/25 11:18:41 by ewolfghe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,10 +14,10 @@
 
 void	ft_sprite(t_cub *cub)
 {
-	int i;
-	int y;
-	int stripe;
-	int texx;
+	int	i;
+	int	y;
+	int	stripe;
+	int	texx;
 
 	i = -1;
 	ft_dist_order(cub);
@@ -27,11 +27,11 @@ void	ft_sprite(t_cub *cub)
 		stripe = cub->s.drawstartx;
 		while (stripe < cub->s.drawendx)
 		{
-			texx = (int)(256 * (stripe - (-cub->s.spritewidth / 2 +
-							cub->s.spritescreenx)) * cub->texture[4].width
-					/ cub->s.spritewidth) / 256;
-			if (cub->s.transformy > 0 && stripe >= 0 && stripe < cub->rx
-					&& cub->s.transformy < cub->s.zbuffer[stripe])
+			texx = (int)(256 * (stripe - (-cub->s.spritewidth / 2 \
+				+ cub->s.spritescreenx)) * cub->texture[4].width \
+				/ cub->s.spritewidth) / 256;
+			if (cub->s.transformy > 0 && stripe >= 0 && stripe < cub->rx \
+				&& cub->s.transformy < cub->s.zbuffer[stripe])
 			{
 				y = cub->s.drawstarty;
 				ft_draw_spr(cub, y, texx, stripe);
@@ -50,12 +50,12 @@ void	ft_draw_spr(t_cub *cub, int y, int texx, int stripe)
 	{
 		d = (y) * 256 - cub->ry * 128 + cub->s.spriteheight * 128;
 		texy = ((d * cub->texture[4].height) / cub->s.spriteheight) / 256;
-		if (cub->texture[4].addr[texy * cub->texture[4].line_length / 4 +
-				texx] != -16777216)
+		if (cub->texture[4].addr[texy * cub->texture[4].line_length / 4 \
+			+ texx] != -16777216)
 		{
-			cub->data.addr[y * cub->data.line_length / 4 + stripe] =
-				cub->texture[4].addr[texy * cub->texture[4].line_length /
-				4 + texx];
+			cub->data.addr[y * cub->data.line_length / 4 + stripe] \
+				= cub->texture[4].addr[texy * cub->texture[4].line_length \
+				/ 4 + texx];
 		}
 		y++;
 	}
@@ -65,12 +65,12 @@ void	ft_calc(t_cub *cub, int i)
 {
 	cub->s.spritex = cub->sxy[cub->s.order[i]].x - cub->ray.posx;
 	cub->s.spritey = cub->sxy[cub->s.order[i]].y - cub->ray.posy;
-	cub->s.invdet = 1.0 / (cub->ray.planx * cub->ray.diry -
-			cub->ray.dirx * cub->ray.plany);
-	cub->s.transformx = cub->s.invdet * (cub->ray.diry *
-			cub->s.spritex - cub->ray.dirx * cub->s.spritey);
-	cub->s.transformy = cub->s.invdet * (-cub->ray.plany *
-			cub->s.spritex + cub->ray.planx * cub->s.spritey);
+	cub->s.invdet = 1.0 / (cub->ray.planx * cub->ray.diry \
+		- cub->ray.dirx * cub->ray.plany);
+	cub->s.transformx = cub->s.invdet * (cub->ray.diry \
+		* cub->s.spritex - cub->ray.dirx * cub->s.spritey);
+	cub->s.transformy = cub->s.invdet * (-cub->ray.plany \
+		* cub->s.spritex + cub->ray.planx * cub->s.spritey);
 	cub->s.spritescreenx = (int)((cub->rx / 2) * (1 + cub->s.transformx
 				/ cub->s.transformy));
 	cub->s.spriteheight = abs((int)(cub->ry / (cub->s.transformy)));
@@ -117,14 +117,14 @@ void	ft_dist_order(t_cub *cub)
 
 void	ft_dist_order2(t_cub *cub)
 {
-	int i;
+	int	i;
 
 	i = -1;
 	while (++i < cub->s.nbspr)
 	{
 		cub->s.order[i] = i;
-		cub->s.dist[i] = ((cub->ray.posx - cub->sxy[i].x) *
-				(cub->ray.posx - cub->sxy[i].x) + (cub->ray.posy -
-					cub->sxy[i].y) * (cub->ray.posy - cub->sxy[i].y));
+		cub->s.dist[i] = ((cub->ray.posx - cub->sxy[i].x) \
+			* (cub->ray.posx - cub->sxy[i].x) + (cub->ray.posy \
+			- cub->sxy[i].y) * (cub->ray.posy - cub->sxy[i].y));
 	}
 }

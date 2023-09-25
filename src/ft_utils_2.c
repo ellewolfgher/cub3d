@@ -6,16 +6,16 @@
 /*   By: ewolfghe <ewolfghe@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:08:17 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/09/25 11:08:18 by ewolfghe         ###   ########.fr       */
+/*   Updated: 2023/09/25 11:16:20 by ewolfghe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../inc/cub3d.h"
 
-int		ft_strlen_dot(char *str)
+int	ft_strlen_dot(char *str)
 {
-	int j;
-	int i;
+	int	j;
+	int	i;
 
 	j = 0;
 	i = 0;
@@ -29,9 +29,9 @@ int		ft_strlen_dot(char *str)
 	return (j);
 }
 
-int		ft_charinstr(char *str, char c)
+int	ft_charinstr(char *str, char c)
 {
-	int i;
+	int	i;
 
 	i = 0;
 	if (!str)
@@ -45,7 +45,7 @@ int		ft_charinstr(char *str, char c)
 	return (0);
 }
 
-int		ft_depart(char c, t_cub *cub, int i, int j)
+int	ft_depart(char c, t_cub *cub, int i, int j)
 {
 	if (c == 'N' || c == 'S' || c == 'E' || c == 'W')
 	{
@@ -59,9 +59,9 @@ int		ft_depart(char c, t_cub *cub, int i, int j)
 	return (0);
 }
 
-int		ft_walls_util(char *str)
+int	ft_walls_util(char *str)
 {
-	int i;
+	int	i;
 
 	i = 0;
 	while (str[i] != '\0')
@@ -75,7 +75,7 @@ int		ft_walls_util(char *str)
 
 void	ft_swap(t_cub *cub)
 {
-	void *tmp;
+	void	*tmp;
 
 	tmp = cub->data.img;
 	cub->data.img = cub->data.img2;

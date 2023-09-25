@@ -6,7 +6,7 @@
 /*   By: ewolfghe <ewolfghe@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:08:05 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/09/25 11:08:06 by ewolfghe         ###   ########.fr       */
+/*   Updated: 2023/09/25 11:29:43 by ewolfghe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,13 +66,13 @@ void	ft_ippray(t_cub *cub)
 void	ft_drawstartend(t_cub *cub)
 {
 	if (cub->ray.side == 0)
-		cub->ray.perwalldist = ((double)cub->ray.mapx - \
-				cub->ray.posx + (1 - (double)cub->ray.
-				stepx) / 2) / cub->ray.raydirx;
+		cub->ray.perwalldist = ((double)cub->ray.mapx \
+			- cub->ray.posx + (1 - (double)cub->ray.stepx) \
+				/ 2) / cub->ray.raydirx;
 	else
-		cub->ray.perwalldist = ((double)cub->ray.mapy - \
-				cub->ray.posy + (1 - (double)cub->ray.
-				stepy) / 2) / cub->ray.raydiry;
+		cub->ray.perwalldist = ((double)cub->ray.mapy \
+			- cub->ray.posy + (1 - (double)cub->ray.stepy) \
+				/ 2) / cub->ray.raydiry;
 	cub->ray.lineheight = (int)(cub->ry / cub->ray.perwalldist);
 	cub->ray.drawstart = -cub->ray.lineheight / 2 + cub->ry / 2;
 	if (cub->ray.drawstart < 0)
@@ -82,22 +82,22 @@ void	ft_drawstartend(t_cub *cub)
 		cub->ray.drawend = cub->ry - 1;
 }
 
-int		ft_color_column(t_cub *cub)
+int	ft_color_column(t_cub *cub)
 {
-	int j;
-	int i;
+	int	j;
+	int	i;
 
 	j = -1;
 	cub->ray.drawend = cub->ry - cub->ray.drawstart;
 	i = cub->ray.drawend;
 	while (++j < cub->ray.drawstart)
-		cub->data.addr[j * cub->data.line_length / 4 +
-			cub->ray.x] = cub->c;
+		cub->data.addr[j * cub->data.line_length / 4 \
+			+ cub->ray.x] = cub->c;
 	if (j <= cub->ray.drawend)
 		ft_draw_texture(cub, cub->ray.x, j);
 	j = i;
 	while (++j < cub->ry)
-		cub->data.addr[j * cub->data.line_length / 4 +
-			cub->ray.x] = cub->f;
+		cub->data.addr[j * cub->data.line_length / 4 \
+			+ cub->ray.x] = cub->f;
 	return (0);
 }

@@ -6,7 +6,7 @@
 /*   By: ewolfghe <ewolfghe@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:07:53 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/09/25 11:07:54 by ewolfghe         ###   ########.fr       */
+/*   Updated: 2023/09/25 11:34:49 by ewolfghe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,22 +19,22 @@ void	ft_init_ray(t_cub *cub)
 	else if (cub->ray.raydirx == 0)
 		cub->ray.deltadistx = 1;
 	else
-		cub->ray.deltadistx = sqrt(1 + (cub->ray.raydiry
-			* cub->ray.raydiry) / (cub->ray.raydirx *
-			cub->ray.raydirx));
+		cub->ray.deltadistx = sqrt(1 + (cub->ray.raydiry \
+			* cub->ray.raydiry) / (cub->ray.raydirx \
+			* cub->ray.raydirx));
 	if (cub->ray.raydirx == 0)
 		cub->ray.deltadisty = 0;
 	else if (cub->ray.raydiry == 0)
 		cub->ray.deltadisty = 1;
 	else
-		cub->ray.deltadisty = sqrt(1 + (cub->ray.raydirx *
-			cub->ray.raydirx) / (cub->ray.raydiry *
-			cub->ray.raydiry));
+		cub->ray.deltadisty = sqrt(1 + (cub->ray.raydirx \
+			* cub->ray.raydirx) / (cub->ray.raydiry \
+			* cub->ray.raydiry));
 }
 
 void	ft_init_ray2(t_cub *cub)
 {
-	if (!(cub->s.zbuffer = (double *)malloc(sizeof(double) * cub->rx)))
+	if (!(cub->s.zbuffer = (double *)malloc(sizeof(double) * cub->rx))) //Normi: Assignment in control structure
 		exit(0);
 	cub->data.forward = 0;
 	cub->data.back = 0;
