@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ewolfghe <ewolfghe@student.42.fr>          +#+  +:+       +#+        */
+/*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:37:11 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/09/25 11:38:37 by ewolfghe         ###   ########.fr       */
+/*   Updated: 2023/09/25 20:58:45 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,12 @@
 # define RIGHT_D		100
 # define LEFT_A			97
 # define BUFFER_SIZE	4096
+
+# define DIR_SO	0
+# define DIR_NO	1
+# define DIR_EA	2
+# define DIR_WE	3
+# define DIR_SP	4
 
 typedef struct s_sprxy
 {

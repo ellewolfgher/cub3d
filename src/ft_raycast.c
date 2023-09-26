@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_raycast.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ewolfghe <ewolfghe@student.42.fr>          +#+  +:+       +#+        */
+/*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:08:12 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/09/25 11:24:20 by ewolfghe         ###   ########.fr       */
+/*   Updated: 2023/09/25 20:59:34 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,53 +37,53 @@ int	ft_raycasting(t_cub *cub)
 
 void	ft_get_texture(t_cub *cub)
 {
-	if (!(cub->texture[0].img = mlx_xpm_file_to_image(cub->data.mlx_ptr, \
-			cub->no, &(cub->texture[0].width), \
-			&(cub->texture[0].height)))) //Normi: Assignment in control structure
+	if (!(cub->texture[DIR_SO].img = mlx_xpm_file_to_image(cub->data.mlx_ptr, \
+			cub->no, &(cub->texture[DIR_SO].width), \
+			&(cub->texture[DIR_SO].height)))) //Normi: Assignment in control structure
 		ft_error(cub, "Texture SO\n");
-	if (!(cub->texture[1].img = mlx_xpm_file_to_image(cub->data.mlx_ptr, \
-			cub->so, &(cub->texture[1].width), \
-			&(cub->texture[1].height)))) //Normi: Assignment in control structure
+	if (!(cub->texture[DIR_NO].img = mlx_xpm_file_to_image(cub->data.mlx_ptr, \
+			cub->so, &(cub->texture[DIR_NO].width), \
+			&(cub->texture[DIR_NO].height)))) //Normi: Assignment in control structure
 		ft_error(cub, "Texture NO\n");
-	if (!(cub->texture[2].img = mlx_xpm_file_to_image(cub->data.mlx_ptr, \
-			cub->we, &(cub->texture[2].width), \
-			&(cub->texture[2].height)))) //Normi: Assignment in control structure
+	if (!(cub->texture[DIR_EA].img = mlx_xpm_file_to_image(cub->data.mlx_ptr, \
+			cub->we, &(cub->texture[DIR_EA].width), \
+			&(cub->texture[DIR_EA].height)))) //Normi: Assignment in control structure
 		ft_error(cub, "Texture EA\n");
-	if (!(cub->texture[3].img = mlx_xpm_file_to_image(cub->data.mlx_ptr, \
-			cub->ea, &(cub->texture[3].width), \
-			&(cub->texture[3].height)))) //Normi: Assignment in control structure
+	if (!(cub->texture[DIR_WE].img = mlx_xpm_file_to_image(cub->data.mlx_ptr, \
+			cub->ea, &(cub->texture[DIR_WE].width), \
+			&(cub->texture[DIR_WE].height)))) //Normi: Assignment in control structure
 		ft_error(cub, "Texture WE\n");
-	if (!(cub->texture[4].img = mlx_xpm_file_to_image(cub->data.mlx_ptr, \
-			cub->sp, &(cub->texture[4].width), \
-			&(cub->texture[4].height)))) //Normi: Assignment in control structure
+	if (!(cub->texture[DIR_SP].img = mlx_xpm_file_to_image(cub->data.mlx_ptr, \
+			cub->sp, &(cub->texture[DIR_SP].width), \
+			&(cub->texture[DIR_SP].height)))) //Normi: Assignment in control structure
 		ft_error(cub, "Texture S\n");
 	ft_get_texture_adress(cub);
 }
 
 void	ft_get_texture_adress(t_cub *cub)
 {
-	cub->texture[0].addr = (int *)mlx_get_data_addr(cub->texture[0].img,
-			&cub->texture[0].bits_per_pixel,
-			&cub->texture[0].line_length, &cub->texture[0].endian);
-	cub->texture[1].addr = (int *)mlx_get_data_addr(cub->texture[1].img,
-			&cub->texture[1].bits_per_pixel,
-			&cub->texture[1].line_length, &cub->texture[1].endian);
-	cub->texture[2].addr = (int *)mlx_get_data_addr(cub->texture[2].img,
-			&cub->texture[2].bits_per_pixel,
-			&cub->texture[2].line_length, &cub->texture[2].endian);
-	cub->texture[3].addr = (int *)mlx_get_data_addr(cub->texture[3].img,
-			&cub->texture[3].bits_per_pixel,
-			&cub->texture[3].line_length, &cub->texture[3].endian);
-	cub->texture[4].addr = (int *)mlx_get_data_addr(cub->texture[4].img,
-			&cub->texture[4].bits_per_pixel,
-			&cub->texture[4].line_length, &cub->texture[4].endian);
+	cub->texture[DIR_SO].addr = (int *)mlx_get_data_addr(cub->texture[DIR_SO].img,
+			&cub->texture[DIR_SO].bits_per_pixel,
+			&cub->texture[DIR_SO].line_length, &cub->texture[DIR_SO].endian);
+	cub->texture[DIR_NO].addr = (int *)mlx_get_data_addr(cub->texture[DIR_NO].img,
+			&cub->texture[DIR_NO].bits_per_pixel,
+			&cub->texture[DIR_NO].line_length, &cub->texture[DIR_NO].endian);
+	cub->texture[DIR_EA].addr = (int *)mlx_get_data_addr(cub->texture[DIR_EA].img,
+			&cub->texture[DIR_EA].bits_per_pixel,
+			&cub->texture[DIR_EA].line_length, &cub->texture[DIR_EA].endian);
+	cub->texture[DIR_WE].addr = (int *)mlx_get_data_addr(cub->texture[DIR_WE].img,
+			&cub->texture[DIR_WE].bits_per_pixel,
+			&cub->texture[DIR_WE].line_length, &cub->texture[DIR_WE].endian);
+	cub->texture[DIR_SP].addr = (int *)mlx_get_data_addr(cub->texture[DIR_SP].img,
+			&cub->texture[DIR_SP].bits_per_pixel,
+			&cub->texture[DIR_SP].line_length, &cub->texture[DIR_SP].endian);
 }
 
 void	ft_draw_texture(t_cub *cub, int x, int y)
 {
 	y = cub->ray.drawstart - 1;
 	ft_init_texture(cub);
-	cub->t.step = 1.0 * cub->texture[0].height / cub->ray.lineheight;
+	cub->t.step = 1.0 * cub->texture[DIR_SO].height / cub->ray.lineheight;
 	cub->t.texx = (int)(cub->t.wallx \
 		* (double)cub->texture[cub->t.texdir].width);
 	if (cub->ray.side == 0 && cub->ray.raydirx > 0)
