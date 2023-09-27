@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_init.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ewolfghe <ewolfghe@student.42.fr>          +#+  +:+       +#+        */
+/*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:07:55 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/09/25 11:45:45 by ewolfghe         ###   ########.fr       */
+/*   Updated: 2023/09/25 20:07:05 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,8 +22,8 @@ void	ft_init(t_cub *cub)
 	cub->map = NULL;
 	cub->f = -1;
 	cub->c = -1;
-	cub->rx = 0;
-	cub->ry = 0;
+	cub->rx = WINDOW_WIDTH;
+	cub->ry = WINDOW_HEIGHT;
 	cub->dx = 0;
 	cub->dy = 0;
 	cub->sum = 0;

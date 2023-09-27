@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_utils_2.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ewolfghe <ewolfghe@student.42.fr>          +#+  +:+       +#+        */
+/*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:08:17 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/09/25 11:16:20 by ewolfghe         ###   ########.fr       */
+/*   Updated: 2023/09/25 20:40:03 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,4 +83,24 @@ void	ft_swap(t_cub *cub)
 	tmp = cub->data.addr;
 	cub->data.addr = cub->data.addr2;
 	cub->data.addr2 = tmp;
+}
+
+int	ft_has_texture_paths(t_cub *cub)
+{
+	if (!cub->no || !cub->so || !cub->we || !cub->ea || !cub->sp)
+	{
+		cub->err = 2;
+		return (0);
+	}
+	return (1);
+}
+
+int	ft_has_colors(t_cub *cub)
+{
+	if (cub->f == -1 || cub->c == -1)
+	{
+		cub->err = 2;
+		return (0);
+	}
+	return (1);
 }
