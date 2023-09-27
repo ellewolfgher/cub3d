@@ -6,7 +6,7 @@
 /*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:07:17 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/09/25 20:58:44 by kmatos-s         ###   ########.fr       */
+/*   Updated: 2023/09/25 21:50:15 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,5 +87,10 @@ int	ft_exit(t_cub *cub)
 		mlx_destroy_image(cub->data.mlx_ptr, cub->texture[DIR_SP].img);
 	if (cub->data.mlx_win)
 		mlx_destroy_window(cub->data.mlx_ptr, cub->data.mlx_win);
+	if (cub->data.mlx_ptr)
+	{
+		mlx_destroy_display(cub->data.mlx_ptr);
+		free(cub->data.mlx_ptr);
+	}
 	exit(0);
 }
