@@ -6,7 +6,7 @@
 /*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:37:11 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/09/25 20:58:45 by kmatos-s         ###   ########.fr       */
+/*   Updated: 2023/09/25 20:58:45 by kmatos-s
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,8 @@
 # define RIGHT_D		100
 # define LEFT_A			97
 # define BUFFER_SIZE	4096
+# define WINDOW_WIDTH	800
+# define WINDOW_HEIGHT	640
 
 # define DIR_SO	0
 # define DIR_NO	1
@@ -229,5 +231,7 @@ void	ft_verify_errors(t_cub *cub);
 int		ft_walls(t_cub *cub);
 int		ft_walls_util(char *str);
 int		get_next_line(int fd, char **line, t_cub *cub);
+int		ft_has_texture_paths(t_cub *cub);
+int		ft_has_colors(t_cub *cub);
 
 #endif

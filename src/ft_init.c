@@ -22,8 +22,8 @@ void	ft_init(t_cub *cub)
 	cub->map = NULL;
 	cub->f = -1;
 	cub->c = -1;
-	cub->rx = 0;
-	cub->ry = 0;
+	cub->rx = WINDOW_WIDTH;
+	cub->ry = WINDOW_HEIGHT;
 	cub->dx = 0;
 	cub->dy = 0;
 	cub->sum = 0;

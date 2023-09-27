@@ -1,5 +1,4 @@
 C 0,0,0
-R  2147483647 2147483647
 NO      ./textures/wallpink.xpm
 SO ./textures/wallorange.xpm
 EA ./textures/wallpink.xpm
