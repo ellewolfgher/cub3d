@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_errors.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ewolfghe <ewolfghe@student.42.fr>          +#+  +:+       +#+        */
+/*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:07:17 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/09/25 11:09:15 by ewolfghe         ###   ########.fr       */
+/*   Updated: 2023/09/25 20:58:44 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,16 +75,16 @@ int	ft_exit(t_cub *cub)
 		ft_error(cub, "Jk\n");
 	if (cub->data.img)
 		mlx_destroy_image(cub->data.mlx_ptr, cub->data.img);
-	if (cub->texture[0].img)
-		mlx_destroy_image(cub->data.mlx_ptr, cub->texture[0].img);
-	if (cub->texture[1].img)
-		mlx_destroy_image(cub->data.mlx_ptr, cub->texture[1].img);
-	if (cub->texture[2].img)
-		mlx_destroy_image(cub->data.mlx_ptr, cub->texture[2].img);
-	if (cub->texture[3].img)
-		mlx_destroy_image(cub->data.mlx_ptr, cub->texture[3].img);
-	if (cub->texture[4].img)
-		mlx_destroy_image(cub->data.mlx_ptr, cub->texture[4].img);
+	if (cub->texture[DIR_SO].img)
+		mlx_destroy_image(cub->data.mlx_ptr, cub->texture[DIR_SO].img);
+	if (cub->texture[DIR_NO].img)
+		mlx_destroy_image(cub->data.mlx_ptr, cub->texture[DIR_NO].img);
+	if (cub->texture[DIR_EA].img)
+		mlx_destroy_image(cub->data.mlx_ptr, cub->texture[DIR_EA].img);
+	if (cub->texture[DIR_WE].img)
+		mlx_destroy_image(cub->data.mlx_ptr, cub->texture[DIR_WE].img);
+	if (cub->texture[DIR_SP].img)
+		mlx_destroy_image(cub->data.mlx_ptr, cub->texture[DIR_SP].img);
 	if (cub->data.mlx_win)
 		mlx_destroy_window(cub->data.mlx_ptr, cub->data.mlx_win);
 	exit(0);

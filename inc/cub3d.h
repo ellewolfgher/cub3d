@@ -6,7 +6,7 @@
 /*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:37:11 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/09/25 20:40:46 by kmatos-s         ###   ########.fr       */
+/*   Updated: 2023/09/25 20:58:45 by kmatos-s
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,6 +32,12 @@
 # define BUFFER_SIZE	4096
 # define WINDOW_WIDTH	800
 # define WINDOW_HEIGHT	640
+
+# define DIR_SO	0
+# define DIR_NO	1
+# define DIR_EA	2
+# define DIR_WE	3
+# define DIR_SP	4
 
 typedef struct s_sprxy
 {
