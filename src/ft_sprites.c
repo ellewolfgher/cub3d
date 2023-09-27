@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_sprites.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ewolfghe <ewolfghe@student.42.fr>          +#+  +:+       +#+        */
+/*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:08:14 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/09/25 11:18:41 by ewolfghe         ###   ########.fr       */
+/*   Updated: 2023/09/25 21:00:09 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ void	ft_sprite(t_cub *cub)
 		while (stripe < cub->s.drawendx)
 		{
 			texx = (int)(256 * (stripe - (-cub->s.spritewidth / 2 \
-				+ cub->s.spritescreenx)) * cub->texture[4].width \
+				+ cub->s.spritescreenx)) * cub->texture[DIR_SP].width \
 				/ cub->s.spritewidth) / 256;
 			if (cub->s.transformy > 0 && stripe >= 0 && stripe < cub->rx \
 				&& cub->s.transformy < cub->s.zbuffer[stripe])
@@ -49,12 +49,12 @@ void	ft_draw_spr(t_cub *cub, int y, int texx, int stripe)
 	while (y < cub->s.drawendy)
 	{
 		d = (y) * 256 - cub->ry * 128 + cub->s.spriteheight * 128;
-		texy = ((d * cub->texture[4].height) / cub->s.spriteheight) / 256;
-		if (cub->texture[4].addr[texy * cub->texture[4].line_length / 4 \
+		texy = ((d * cub->texture[DIR_SP].height) / cub->s.spriteheight) / 256;
+		if (cub->texture[DIR_SP].addr[texy * cub->texture[DIR_SP].line_length / 4 \
 			+ texx] != -16777216)
 		{
 			cub->data.addr[y * cub->data.line_length / 4 + stripe] \
-				= cub->texture[4].addr[texy * cub->texture[4].line_length \
+				= cub->texture[DIR_SP].addr[texy * cub->texture[DIR_SP].line_length \
 				/ 4 + texx];
 		}
 		y++;

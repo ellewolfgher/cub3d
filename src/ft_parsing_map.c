@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_parsing_map.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ewolfghe <ewolfghe@student.42.fr>          +#+  +:+       +#+        */
+/*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:08:00 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/09/25 11:49:43 by ewolfghe         ###   ########.fr       */
+/*   Updated: 2023/09/25 20:40:30 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,10 +51,6 @@ void	ft_map(char *str, t_cub *cub)
 	i = 0;
 	if (ft_valid_map(str, cub) == 1)
 	{
-		if (cub->f == -1 || cub->c == -1 || cub->no == NULL \
-				|| cub->so == NULL || cub->we == NULL \
-				|| cub->ea == NULL || cub->sp == NULL)
-			cub->err = 2;
 		i = ft_strlen(str);
 		if (i > ssizeline)
 			ssizeline = i;

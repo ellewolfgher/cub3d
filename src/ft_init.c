@@ -23,8 +23,8 @@ void	ft_init(t_cub *cub)
 	cub->data.mlx_ptr = NULL;
 	cub->f = -1;
 	cub->c = -1;
-	cub->rx = 0;
-	cub->ry = 0;
+	cub->rx = WINDOW_WIDTH;
+	cub->ry = WINDOW_HEIGHT;
 	cub->dx = 0;
 	cub->dy = 0;
 	cub->sum = 0;
@@ -44,11 +44,11 @@ void	ft_init_map(t_cub *cub)
 	cub->indic2 = 0;
 	cub->indic3 = 0;
 	cub->data.img = NULL;
-	cub->texture[0].img = NULL;
-	cub->texture[1].img = NULL;
-	cub->texture[2].img = NULL;
-	cub->texture[3].img = NULL;
-	cub->texture[4].img = NULL;
+	cub->texture[DIR_SO].img = NULL;
+	cub->texture[DIR_NO].img = NULL;
+	cub->texture[DIR_EA].img = NULL;
+	cub->texture[DIR_WE].img = NULL;
+	cub->texture[DIR_SP].img = NULL;
 	cub->data.mlx_win = NULL;
 	cub->map = NULL;
 	cub->s.order = NULL;
