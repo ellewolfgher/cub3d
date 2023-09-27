@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_init.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ewolfghe <ewolfghe@student.42.fr>          +#+  +:+       +#+        */
+/*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:07:55 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/09/25 11:45:45 by ewolfghe         ###   ########.fr       */
+/*   Updated: 2023/09/26 20:17:33 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,7 @@ void	ft_init(t_cub *cub)
 	cub->ea = NULL;
 	cub->sp = NULL;
 	cub->map = NULL;
+	cub->data.mlx_ptr = NULL;
 	cub->f = -1;
 	cub->c = -1;
 	cub->rx = 0;
