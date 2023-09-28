@@ -168,7 +168,6 @@ typedef struct s_cub
 
 int		ft_atoi2(const char *str, t_cub *cub);
 int		ft_atoi3(const char *str, t_cub *cub);
-void	ft_atoi3_check(const char *str, t_cub *cub);
 void	ft_calc(t_cub *cub, int i);
 int		ft_charinstr(char *str, char c);
 int		ft_check(char *str);
@@ -224,6 +223,9 @@ int		ft_strlen(char *str);
 int		ft_strlen_dot(char *str);
 char	*ft_subbuff(char *buff, int start, int len);
 char	*ft_substr(char const *s, unsigned int start, size_t len);
+char	**ft_split(char const *s, char c);
+char	*ft_strtrim(char const *s1, char const *set);
+int		ft_atoi(const char *nptr);
 void	ft_swap(t_cub *cub);
 void	ft_texture(char *str, t_cub *cub);
 int		ft_valid_map(char *str, t_cub *cub);
