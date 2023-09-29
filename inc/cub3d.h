@@ -6,7 +6,7 @@
 /*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:37:11 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/09/25 20:58:45 by kmatos-s
+/*   Updated: 2023/09/28 21:45:47 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -219,7 +219,7 @@ void	ft_save(t_cub *cub);
 void	ft_sprite(t_cub *cub);
 void	ft_stepsidedist(t_cub *cub);
 char	*ft_strjoin(char *s1, char *s2);
-int		ft_strlen(char *str);
+int		ft_strlen(const char *str);
 int		ft_strlen_dot(char *str);
 char	*ft_subbuff(char *buff, int start, int len);
 char	*ft_substr(char const *s, unsigned int start, size_t len);
