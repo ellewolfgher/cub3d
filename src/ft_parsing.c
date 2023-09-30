@@ -6,7 +6,7 @@
 /*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:08:03 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/09/25 20:40:19 by kmatos-s         ###   ########.fr       */
+/*   Updated: 2023/09/29 21:41:57 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -121,12 +121,16 @@ int	ft_path_texture(char *str, char **text, t_cub *cub, int j) //Normi: 25 lines
 
 void	ft_color_resolution(char **str, t_cub *cub)
 {
-	int			i;
-
-	i = 0;
 	cub->i = 1;
-	if (*str[i] == 'F')
+	if (!str || !*str || !**str)
+	{
+		cub->f = -1;
+		cub->c = -1;
+		cub->err = 2;
+		return ;
+	}
+	if (**str == 'F')
 		cub->f = ft_atoi3(*str, cub);
-	else if (*str[i] == 'C')
+	else if (**str == 'C')
 		cub->c = ft_atoi3(*str, cub);
 }

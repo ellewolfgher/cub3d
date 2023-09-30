@@ -6,7 +6,7 @@
 /*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:08:23 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/09/27 21:19:27 by kmatos-s         ###   ########.fr       */
+/*   Updated: 2023/09/29 21:41:37 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,6 +58,8 @@ int	ft_trim_and_atoi(const char *str, const char *set)
 	char	*value;
 	int		converted;
 
+	if (!str)
+		return (0);
 	value = ft_strtrim(str, set);
 	converted = ft_atoi(value);
 	free(value);
@@ -121,7 +123,7 @@ static int	ft_atoi3_validate(const char *str, t_cub *cub)
 		i++;
 	}
 	free(rgb);
-	if (has_error || i - 1 != 2)
+	if (has_error || i != 3)
 	{
 		cub->err = 2;
 		return (0);
