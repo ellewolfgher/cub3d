@@ -6,7 +6,7 @@
 /*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:08:03 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/10/02 19:18:27 by kmatos-s         ###   ########.fr       */
+/*   Updated: 2023/10/02 21:10:08 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,11 @@ void	ft_parsing(char *file, t_cub *cub)
 	while (ret != 0)
 	{
 		ret = get_next_line(fd, &str, cub);
+		if (!ret)
+		{
+			free(str);
+			break ;
+		}
 		ft_color_resolution(&str, cub);
 		ft_texture(str, cub);
 		ft_map(str, cub);
