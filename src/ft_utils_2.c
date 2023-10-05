@@ -6,7 +6,7 @@
 /*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:08:17 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/09/25 20:40:03 by kmatos-s         ###   ########.fr       */
+/*   Updated: 2023/09/27 20:44:26 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -97,7 +97,7 @@ int	ft_has_texture_paths(t_cub *cub)
 
 int	ft_has_colors(t_cub *cub)
 {
-	if (cub->f == -1 || cub->c == -1)
+	if (cub->f == -1 || cub->err == 2 || cub->c == -1)
 	{
 		cub->err = 2;
 		return (0);

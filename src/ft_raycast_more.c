@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_raycast_more.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ewolfghe <ewolfghe@student.42.fr>          +#+  +:+       +#+        */
+/*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:08:05 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/09/25 11:29:43 by ewolfghe         ###   ########.fr       */
+/*   Updated: 2023/10/03 21:49:03 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,6 +77,8 @@ void	ft_drawstartend(t_cub *cub)
 	cub->ray.drawstart = -cub->ray.lineheight / 2 + cub->ry / 2;
 	if (cub->ray.drawstart < 0)
 		cub->ray.drawstart = 0;
+	if (cub->ray.drawstart > cub->ry)
+		cub->ray.drawstart = cub->ry;
 	cub->ray.drawend = cub->ray.lineheight / 2 + cub->ry / 2;
 	if (cub->ray.drawend >= cub->ry || cub->ray.drawend < 0)
 		cub->ray.drawend = cub->ry - 1;

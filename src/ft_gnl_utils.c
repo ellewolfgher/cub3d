@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   ft_gnl_utils.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ewolfghe <ewolfghe@student.42.fr>          +#+  +:+       +#+        */
+/*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:07:20 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/09/25 11:40:34 by ewolfghe         ###   ########.fr       */
+/*   Updated: 2023/09/28 21:45:37 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../inc/cub3d.h"
 
-int	ft_strlen(char *str)
+int	ft_strlen(const char *str)
 {
 	int			i;
 

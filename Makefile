@@ -13,12 +13,15 @@ SRC =	ft_errors.c \
 		ft_utils_2.c \
 		ft_utils_save.c \
 		ft_utils.c \
-		main.c		
+		ft_split.c \
+		ft_atoi.c \
+		ft_strtrim.c \
+		main.c
 
 NAME = Cub3D
 
 MLX_DIR = minilibx-linux
-MLX = libmlx.a 
+MLX = libmlx.a
 CC = clang
 
 CFLAGS = -Wall -Wextra -Werror -g #-fsanitize=address
