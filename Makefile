@@ -22,9 +22,9 @@ NAME = Cub3D
 
 MLX_DIR = minilibx-linux
 MLX = libmlx.a
-CC = gcc
+CC = clang
 
-CFLAGS = -g #-fsanitize=address
+CFLAGS = -Wall -Wextra -Werror -g #-fsanitize=address
 
 OBJ_DIR = obj
 SRC_DIR = src
