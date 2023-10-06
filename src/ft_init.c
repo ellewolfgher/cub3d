@@ -6,7 +6,7 @@
 /*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:07:55 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/09/26 20:17:33 by kmatos-s         ###   ########.fr       */
+/*   Updated: 2023/10/06 20:25:22 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,6 +44,7 @@ void	ft_init_map(t_cub *cub)
 	cub->indic2 = 0;
 	cub->indic3 = 0;
 	cub->data.img = NULL;
+	cub->data.img2 = NULL;
 	cub->texture[DIR_SO].img = NULL;
 	cub->texture[DIR_NO].img = NULL;
 	cub->texture[DIR_EA].img = NULL;
