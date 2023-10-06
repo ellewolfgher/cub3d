@@ -6,7 +6,7 @@
 /*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:37:11 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/09/28 21:45:47 by kmatos-s         ###   ########.fr       */
+/*   Updated: 2023/10/06 20:17:04 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -189,7 +189,7 @@ void	ft_error(t_cub *cub, char *str);
 void	ft_error2(t_cub *cub);
 int		ft_exit(t_cub *cub);
 void	ft_forward_back(t_cub *cub);
-int		ft_free_buff(char **buff, t_cub *cub);
+int		ft_free_buff(char **buff, char **line, t_cub *cub);
 void	ft_get_texture(t_cub *cub);
 void	ft_get_texture_adress(t_cub *cub);
 void	ft_header(t_cub *cub, int fd);
