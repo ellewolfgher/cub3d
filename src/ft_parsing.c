@@ -6,7 +6,7 @@
 /*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:08:03 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/10/02 21:10:08 by kmatos-s         ###   ########.fr       */
+/*   Updated: 2023/10/09 19:58:51 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,9 +78,9 @@ void	ft_texture(char *str, t_cub *cub)
 
 	i = 0;
 	if (str[i] == 'S' && str[i + 1] == 'O')
-		ft_path_texture(str, &cub->no, cub, 2);
-	else if (str[i] == 'N' && str[i + 1] == 'O')
 		ft_path_texture(str, &cub->so, cub, 2);
+	else if (str[i] == 'N' && str[i + 1] == 'O')
+		ft_path_texture(str, &cub->no, cub, 2);
 	else if (str[i] == 'E' && str[i + 1] == 'A')
 		ft_path_texture(str, &cub->we, cub, 2);
 	else if (str[i] == 'W' && str[i + 1] == 'E')

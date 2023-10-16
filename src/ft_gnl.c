@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_gnl.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ewolfghe <ewolfghe@student.42.fr>          +#+  +:+       +#+        */
+/*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:07:51 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/09/25 11:43:00 by ewolfghe         ###   ########.fr       */
+/*   Updated: 2023/10/06 20:18:56 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ int	get_next_line(int fd, char **line, t_cub *cub) //Normi: 25 lines
 	static char	*buff = NULL;
 	int			ret;
 
-	if (ft_free_buff(&buff, cub) == 1)
+	if (ft_free_buff(&buff, line, cub) == 1)
 		return (0);
 	if (fd < 0 || BUFFER_SIZE <= 0 || !line)
 		return (-1);
@@ -100,11 +100,12 @@ int	ft_eof(int ret, char **buff, char **line)
 	return (0);
 }
 
-int	ft_free_buff(char **buff, t_cub *cub)
+int	ft_free_buff(char **buff, char **line, t_cub *cub)
 {
 	if (cub->err == 2 && *buff)
 	{
 		free(*buff);
+		*line = NULL;
 		return (1);
 	}
 	return (0);
