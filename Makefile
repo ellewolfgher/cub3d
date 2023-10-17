@@ -22,7 +22,7 @@ NAME = Cub3D
 
 MLX_DIR = minilibx-linux
 MLX = libmlx.a
-CC = clang
+CC = gcc
 
 CFLAGS = -Wall -Wextra -Werror -g #-fsanitize=address
 
@@ -46,6 +46,9 @@ $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c | .gitignore
 		@mkdir -p $(OBJ_DIR)
 		${CC} $(CFLAGS) -I $(INC_DIR) -I $(MLX_DIR) -c $< -o $@
 
+valgrind: all
+	valgrind --leak-check=full --show-leak-kinds=all --suppressions=mlx.supp ./$(NAME) maps/map-pdf.cub
+
 .gitignore:
 		@echo $(NAME) > .gitignore
 
@@ -59,6 +62,6 @@ fclean:	clean
 
 re: fclean all
 
-.PHONY: all, clean, fclean, re
+.PHONY: all, clean, fclean, re, valgrind
 
 -include $(DPD)
