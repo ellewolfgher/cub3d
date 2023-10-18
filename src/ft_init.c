@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_init.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
+/*   By: k10nn <k10nn@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:07:55 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/10/06 20:25:22 by kmatos-s         ###   ########.fr       */
+/*   Updated: 2023/10/18 17:24:41 by k10nn            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,7 +78,7 @@ void	ft_init_dir(t_cub *cub)
 		cub->ray.planx = -0.66;
 }
 
-void	ft_init_sprite(t_cub *cub) //Normi: 25 lines
+void	ft_init_sprite(t_cub *cub)
 {
 	int	i;
 	int	j;
@@ -90,11 +90,16 @@ void	ft_init_sprite(t_cub *cub) //Normi: 25 lines
 	{
 		j = -1;
 		while (++j < cub->sizeline)
-		{
 			if (cub->map[i][j] == '2')
 				cub->s.nbspr += 1;
-		}
 	}
+	ft_init_sprite_allocations(cub);
+	ft_init_sprite2(cub, 0, 0, 0);
+	ft_mlx(cub);
+}
+
+void	ft_init_sprite_allocations(t_cub *cub)
+{
 	cub->sxy = (t_sprxy *)malloc(sizeof(t_sprxy) * cub->s.nbspr);
 	if (!cub->sxy)
 		ft_error(cub, "Malloc sxy*");
@@ -104,24 +109,35 @@ void	ft_init_sprite(t_cub *cub) //Normi: 25 lines
 	cub->s.dist = (double *)malloc(sizeof(double) * cub->s.nbspr);
 	if (!cub->s.dist)
 		ft_error(cub, "Malloc s.dist*");
-	ft_init_sprite2(cub, 0, 0, 0);
-	ft_mlx(cub);
 }
 
-void	ft_init_sprite2(t_cub *cub, int i, int j, int k)
-{
-	i = i - 1;
-	while (++i < cub->nblines)
-	{
-		j = -1;
-		while (++j < cub->sizeline)
-		{
-			if (cub->map[i][j] == '2')
-			{
-				cub->sxy[k].x = (double)i + 0.5;
-				cub->sxy[k].y = (double)j + 0.5;
-				k++;
-			}
-		}
-	}
-}
+// comment: OLD VERSION TO COMPARE IF ERROR
+// void	ft_init_sprite(t_cub *cub) //25 lines
+// {
+// 	int	i;
+// 	int	j;
+
+// 	i = -1;
+// 	cub->s.nbspr = 0;
+// 	ft_verify_errors(cub);
+// 	while (++i < cub->nblines)
+// 	{
+// 		j = -1;
+// 		while (++j < cub->sizeline)
+// 		{
+// 			if (cub->map[i][j] == '2')
+// 				cub->s.nbspr += 1;
+// 		}
+// 	}
+// 	cub->sxy = (t_sprxy *)malloc(sizeof(t_sprxy) * cub->s.nbspr);
+// 	if (!cub->sxy)
+// 		ft_error(cub, "Malloc sxy*");
+// 	cub->s.order = (int *)malloc(sizeof(int) * cub->s.nbspr);
+// 	if (!cub->s.order)
+// 		ft_error(cub, "Malloc s.order*");
+// 	cub->s.dist = (double *)malloc(sizeof(double) * cub->s.nbspr);
+// 	if (!cub->s.dist)
+// 		ft_error(cub, "Malloc s.dist*");
+// 	ft_init_sprite2(cub, 0, 0, 0);
+// 	ft_mlx(cub);
+// }
