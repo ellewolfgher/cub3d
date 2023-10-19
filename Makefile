@@ -22,7 +22,7 @@ NAME = Cub3D
 
 MLX_DIR = minilibx-linux
 MLX = libmlx.a
-CC = clang
+CC = gcc
 
 CFLAGS = -Wall -Wextra -Werror -g #-fsanitize=address
 

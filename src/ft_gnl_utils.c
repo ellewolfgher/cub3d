@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_gnl_utils.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
+/*   By: k10nn <k10nn@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:07:20 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/09/28 21:45:37 by kmatos-s         ###   ########.fr       */
+/*   Updated: 2023/10/18 17:00:10 by k10nn            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,4 +87,21 @@ char	*ft_subbuff(char *buff, int start, int len)
 	buff[i] = 0;
 	free(str);
 	return (buff);
+}
+
+int	ft_read_and_copy(int fd, char **line, char **buff)
+{
+	int	ret;
+	
+	*buff = malloc(sizeof(char) * BUFFER_SIZE + 1);
+	if (!*buff)
+		return (-1);
+	ret = read(fd, *buff, BUFFER_SIZE);	
+	while (ret > 0)
+	{
+		(*buff)[ret] = '\0';
+		if (!ft_copy(line, buff))
+			return (1);
+	}
+	return (ret);
 }

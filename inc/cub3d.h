@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
+/*   By: k10nn <k10nn@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:37:11 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/10/06 20:17:04 by kmatos-s         ###   ########.fr       */
+/*   Updated: 2023/10/18 17:22:01 by k10nn            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -201,6 +201,7 @@ void	ft_init_ray2(t_cub *cub);
 void	ft_init_ray3(t_cub *cub);
 void	ft_init_sprite(t_cub *cub);
 void	ft_init_sprite2(t_cub *cub, int i, int j, int k);
+void	ft_init_sprite_allocations(t_cub *cub);
 void	ft_init_texture(t_cub *cub);
 void	ft_ippray(t_cub *cub);
 int		ft_key_press(int keycode, t_cub *cub);
@@ -213,6 +214,7 @@ int		ft_parse_map(char *file, t_cub *cub);
 void	ft_parsing(char *file, t_cub *cub);
 int		ft_path_texture(char *str, char **text, t_cub *cub, int j);
 int		ft_raycasting(t_cub *cub);
+int		ft_read_and_copy(int fd, char **line, char **buff);
 void	ft_rotate_left(t_cub *cub, double olddirx);
 void	ft_rotate_right_left(t_cub *cub);
 void	ft_save(t_cub *cub);

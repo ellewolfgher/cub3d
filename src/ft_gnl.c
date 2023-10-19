@@ -3,40 +3,34 @@
 /*                                                        :::      ::::::::   */
 /*   ft_gnl.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
+/*   By: k10nn <k10nn@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:07:51 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/10/06 20:18:56 by kmatos-s         ###   ########.fr       */
+/*   Updated: 2023/10/18 17:14:41 by k10nn            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../inc/cub3d.h"
 
-int	get_next_line(int fd, char **line, t_cub *cub) //Normi: 25 lines
+int	get_next_line(int fd, char **line, t_cub *cub)
 {
 	static char	*buff = NULL;
 	int			ret;
 
+	*line = NULL;
+	ret = 1;
 	if (ft_free_buff(&buff, line, cub) == 1)
 		return (0);
 	if (fd < 0 || BUFFER_SIZE <= 0 || !line)
 		return (-1);
-	*line = NULL;
-	ret = 1;
 	if (buff)
 		ret = ft_copy(line, &buff);
 	if (ret == 0)
 		return (1);
-	if (!buff)
-		if (!(buff = malloc(sizeof(char) * BUFFER_SIZE + 1))) //Normi: Assignment in control structure
-			return (-1);
-	ret = read(fd, buff, BUFFER_SIZE);
-	while (ret > 0)
-	{
-		buff[ret] = '\0';
-		if (!ft_copy(line, &buff))
-			return (1);
-	}
+	if (buff == NULL)
+		ret = ft_read_and_copy(fd, line, &buff);
+	else
+		ret = read(fd, buff, BUFFER_SIZE);
 	if (ret <= 0)
 		return (ft_eof(ret, &buff, line));
 	return (1);
@@ -56,35 +50,64 @@ int	ft_check(char *str)
 	return (-1);
 }
 
-int	ft_copy(char **line, char **buff) //Normi: 25 lines
+int ft_copy(char **line, char **buff)
 {
 	int		start;
 	char	*temp;
 	char	*line_temp;
 
 	start = ft_check(*buff);
-	if (start >= 0)
-	{
-		temp = ft_substr(*buff, 0, start);
-		line_temp = *line;
-		*line = ft_strjoin(*line, temp);
-		free(temp);
-		free(line_temp);
-		*buff = ft_subbuff(*buff, start + 1, (ft_strlen(*buff) - start));
-		return (0);
-	}
+	temp = NULL;
+	line_temp = *line;
+    if (start >= 0)
+    {
+        temp = ft_substr(*buff, 0, start);
+        *line = ft_strjoin(*line, temp);
+        free(temp);
+        free(line_temp);
+        *buff = ft_subbuff(*buff, start + 1, ft_strlen(*buff) - start);
+        return 0;
+    }
+    if (*line)
+        temp = *line;
+    *line = ft_strjoin(*line, *buff);
+    free(temp);
+    if (*buff && *line)
+    	return (1);
 	else
-	{
-		temp = NULL;
-		if (*line)
-			temp = *line;
-		*line = ft_strjoin(*line, *buff);
-		if (temp)
-			free(temp);
-		return (1);
-	}
-	return (-1);
+    	return (-1);
 }
+
+// comment: OLD VERSION TO COMPARE IF ERROR
+// int	ft_copy(char **line, char **buff) //25 lines
+// {
+// 	int		start;
+// 	char	*temp;
+// 	char	*line_temp;
+
+// 	start = ft_check(*buff);
+// 	if (start >= 0)
+// 	{
+// 		temp = ft_substr(*buff, 0, start);
+// 		line_temp = *line;
+// 		*line = ft_strjoin(*line, temp);
+// 		free(temp);
+// 		free(line_temp);
+// 		*buff = ft_subbuff(*buff, start + 1, (ft_strlen(*buff) - start));
+// 		return (0);
+// 	}
+// 	else
+// 	{
+// 		temp = NULL;
+// 		if (*line)
+// 			temp = *line;
+// 		*line = ft_strjoin(*line, *buff);
+// 		if (temp)
+// 			free(temp);
+// 		return (1);
+// 	}
+// 	return (-1);
+// }
 
 int	ft_eof(int ret, char **buff, char **line)
 {
