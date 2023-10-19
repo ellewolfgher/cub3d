@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
+/*   By: k10nn <k10nn@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:08:25 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/09/27 11:32:14 by ewolfghe         ###   ########.fr       */
+/*   Updated: 2023/10/18 22:55:07 by k10nn            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,14 +40,14 @@ int	ft_cub(char *str, t_cub *cub)
 		i--;
 		if (i == 0)
 		{
-			ft_error(cub, "Invalid map name\n");
+			ft_error(cub, "Error!\nInvalid map name\n");
 			return (0);
 		}
 	}
 	if (str[i + 1] == 'c' && str[i + 2] == 'u' && str[i + 3] == 'b')
 		ft_parsing(str, cub);
 	else
-		ft_error(cub, "Invalid map name\n");
+		ft_error(cub, "Error!\nInvalid map name\n");
 	return (0);
 }
 
@@ -56,7 +56,7 @@ void	ft_initialize_mlx(t_cub *cub)
 	ft_init_ray2(cub);
 	cub->data.mlx_ptr = mlx_init();
 	if (!cub->data.mlx_ptr)
-		ft_error(cub, "Mlx init impossible\n");
+		ft_error(cub, "Error!\nMlx init impossible\n");
 	mlx_get_screen_size(cub->data.mlx_ptr, &cub->screenx, &cub->screeny);
 	if (cub->rx > cub->screenx)
 		cub->rx = cub->screenx;

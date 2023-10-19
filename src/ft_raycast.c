@@ -6,7 +6,7 @@
 /*   By: k10nn <k10nn@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:08:12 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/10/18 15:52:26 by k10nn            ###   ########.fr       */
+/*   Updated: 2023/10/18 22:54:40 by k10nn            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,23 +40,23 @@ void	ft_get_texture(t_cub *cub)
 	cub->texture[DIR_SO].img = mlx_xpm_file_to_image(cub->data.mlx_ptr, \
 			cub->no, &(cub->texture[DIR_SO].width), &(cub->texture[DIR_SO].height));			
 	if (!cub->texture[DIR_SO].img)
-		ft_error(cub, "Texture SO\n");
+		ft_error(cub, "Error!\nTexture SO\n");
 	cub->texture[DIR_NO].img = mlx_xpm_file_to_image(cub->data.mlx_ptr, \
 			cub->so, &(cub->texture[DIR_NO].width),	&(cub->texture[DIR_NO].height));
 	if (!cub->texture[DIR_NO].img)
-		ft_error(cub, "Texture NO\n");
+		ft_error(cub, "Error!\nTexture NO\n");
 	cub->texture[DIR_EA].img = mlx_xpm_file_to_image(cub->data.mlx_ptr, \
 			cub->we, &(cub->texture[DIR_EA].width), &(cub->texture[DIR_EA].height));
 	if (!cub->texture[DIR_EA].img)
-		ft_error(cub, "Texture EA\n");
+		ft_error(cub, "Error!\nTexture EA\n");
 	cub->texture[DIR_WE].img = mlx_xpm_file_to_image(cub->data.mlx_ptr, \
 			cub->ea, &(cub->texture[DIR_WE].width), &(cub->texture[DIR_WE].height));
 	if (!cub->texture[DIR_WE].img)
-		ft_error(cub, "Texture WE\n");
+		ft_error(cub, "Error!\nTexture WE\n");
 	cub->texture[DIR_SP].img = mlx_xpm_file_to_image(cub->data.mlx_ptr, \
 			cub->sp, &(cub->texture[DIR_SP].width), &(cub->texture[DIR_SP].height));
 	if (!cub->texture[DIR_SP].img)
-		ft_error(cub, "Texture S\n");
+		ft_error(cub, "Error!\nTexture S\n");
 	ft_get_texture_adress(cub);
 }
 

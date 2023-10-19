@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_errors.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
+/*   By: k10nn <k10nn@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:07:17 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/10/03 19:38:15 by kmatos-s         ###   ########.fr       */
+/*   Updated: 2023/10/18 22:53:46 by k10nn            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ void	ft_error(t_cub *cub, char *str)
 
 	i = -1;
 	cub->indic3 = 1;
-	write(1, "Error\n", 6);
+	//write(1, "Error\n", 6);
 	write(1, str, ft_strlen(str));
 	if (cub->no)
 		free(cub->no);
@@ -56,23 +56,23 @@ void	ft_error2(t_cub *cub)
 void	ft_verify_errors(t_cub *cub)
 {
 	if (ft_walls(cub) == 1)
-		ft_error(cub, "Map not surrounded by 1\n");
+		ft_error(cub, "Error!\nMap not surrounded by 1\n");
 	if (cub->depart == 'x')
-		ft_error(cub, "No player\n");
+		ft_error(cub, "Error!\nNo player\n");
 	if (cub->indic2 != 6)
-		ft_error(cub, "Wrong F or C character\n");
+		ft_error(cub, "Error!\nWrong F or C character\n");
 	if (cub->multiplayer == 1)
-		ft_error(cub, "More than one player\n");
+		ft_error(cub, "Error!\nMore than one player\n");
 	if (cub->blankline == 1)
-		ft_error(cub, "Empty line in the map\n");
+		ft_error(cub, "Error!\nEmpty line in the map\n");
 	if (cub->errcharmap == 2)
-		ft_error(cub, "Invalid character in the map\n");
+		ft_error(cub, "Error!\nInvalid character in the map\n");
 }
 
 int	ft_exit(t_cub *cub)
 {
 	if (cub->indic3 == 0)
-		ft_error(cub, "Jk\n");
+		ft_error(cub, "Success!\n");
 	if (cub->data.img)
 		mlx_destroy_image(cub->data.mlx_ptr, cub->data.img);
 	if (cub->data.img2)

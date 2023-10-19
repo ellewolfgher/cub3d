@@ -6,7 +6,7 @@
 /*   By: k10nn <k10nn@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:07:55 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/10/18 17:24:41 by k10nn            ###   ########.fr       */
+/*   Updated: 2023/10/18 22:53:59 by k10nn            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -102,13 +102,13 @@ void	ft_init_sprite_allocations(t_cub *cub)
 {
 	cub->sxy = (t_sprxy *)malloc(sizeof(t_sprxy) * cub->s.nbspr);
 	if (!cub->sxy)
-		ft_error(cub, "Malloc sxy*");
+		ft_error(cub, "Error!\nMalloc sxy*");
 	cub->s.order = (int *)malloc(sizeof(int) * cub->s.nbspr);
 	if (!cub->s.order)
-		ft_error(cub, "Malloc s.order*");
+		ft_error(cub, "Error!\nMalloc s.order*");
 	cub->s.dist = (double *)malloc(sizeof(double) * cub->s.nbspr);
 	if (!cub->s.dist)
-		ft_error(cub, "Malloc s.dist*");
+		ft_error(cub, "Error!\nMalloc s.dist*");
 }
 
 // comment: OLD VERSION TO COMPARE IF ERROR

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_utils_save.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ewolfghe <ewolfghe@student.42.fr>          +#+  +:+       +#+        */
+/*   By: k10nn <k10nn@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:08:20 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/09/25 11:53:13 by ewolfghe         ###   ########.fr       */
+/*   Updated: 2023/10/18 22:54:52 by k10nn            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ void	ft_save(t_cub *cub)
 	y = cub->ry;
 	fd = open("./image.bmp", O_CREAT | O_RDWR);
 	if (fd == -1)
-		ft_error(cub, "Unable to create .bmp\n");
+		ft_error(cub, "Error!\nUnable to create .bmp\n");
 	ft_header(cub, fd);
 	while (y >= 0)
 	{
@@ -35,7 +35,7 @@ void	ft_save(t_cub *cub)
 		y--;
 	}
 	system("chmod 777 image.bmp");
-	ft_error(cub, "Jk --save ok\n");
+	ft_error(cub, "Success --save ok\n");
 }
 
 int	ft_check_save(char *str)
