@@ -6,7 +6,7 @@
 /*   By: k10nn <k10nn@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:07:53 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/10/18 17:23:08 by k10nn            ###   ########.fr       */
+/*   Updated: 2023/10/18 22:13:25 by k10nn            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,7 +63,7 @@ void	ft_init_ray3(t_cub *cub)
 						cub->ray.camerax;
 	cub->ray.mapx = (int)cub->ray.posx;
 	cub->ray.mapy = (int)cub->ray.posy;
-	cub->ray.movespeed = 0.1;
+	cub->ray.movespeed = 0.04;
 	cub->ray.rotspeed = 0.033 * 1.8;
 	ft_init_ray(cub);
 }
