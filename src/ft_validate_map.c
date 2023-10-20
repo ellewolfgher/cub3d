@@ -6,7 +6,7 @@
 /*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/10/16 21:36:19 by kmatos-s          #+#    #+#             */
-/*   Updated: 2023/10/19 22:05:46 by kmatos-s         ###   ########.fr       */
+/*   Updated: 2023/10/20 20:47:20 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,10 +40,12 @@ static int	is_valid_map_line(char *line, char *prev_line, char *next_line)
 	i = 0;
 	while (line[i])
 	{
-		if (has_left_empty_space('0', line, prev_line, next_line, i)
-			|| has_top_empty_space('0', line, prev_line, next_line, i)
-			|| has_right_empty_space('0', line, prev_line, next_line, i)
-			|| has_bottom_empty_space('0', line, prev_line, next_line, i)
+		if (
+			has_empty_space_around('0', line, prev_line, next_line, i) ||
+			has_empty_space_around('N', line, prev_line, next_line, i) ||
+			has_empty_space_around('W', line, prev_line, next_line, i) ||
+			has_empty_space_around('S', line, prev_line, next_line, i) ||
+			has_empty_space_around('E', line, prev_line, next_line, i)
 		)
 			return (0);
 		i++;

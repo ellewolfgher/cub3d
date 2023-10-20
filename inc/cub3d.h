@@ -6,7 +6,7 @@
 /*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:37:11 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/10/20 20:14:40 by kmatos-s         ###   ########.fr       */
+/*   Updated: 2023/10/20 20:49:43 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -237,10 +237,7 @@ int		ft_has_colors(t_cub *cub);
 int		ft_is_map_space(char c);
 int		ft_to_unsigned(int n);
 char	ft_gchar(char *str, int index);
-int		has_left_empty_space(char c, char *line, char *prev_line, char *next_line, int index);
-int		has_top_empty_space(char c, char *line, char *prev_line, char *next_line, int index);
-int		has_right_empty_space(char c, char *line, char *prev_line, char *next_line, int index);
-int		has_bottom_empty_space(char c, char *line, char *prev_line, char *next_line, int index);
+int		has_empty_space_around(char c, char *line, char *prev_line, char *next_line, int index);
 
 
 
