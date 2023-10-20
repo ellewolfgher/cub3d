@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: k10nn <k10nn@student.42.fr>                +#+  +:+       +#+        */
+/*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:37:11 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/10/18 17:22:01 by k10nn            ###   ########.fr       */
+/*   Updated: 2023/10/20 20:14:40 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -173,7 +173,7 @@ int		ft_charinstr(char *str, char c);
 int		ft_check(char *str);
 int		ft_check_save(char *str);
 int		ft_color_column(t_cub *cub);
-void	ft_color_resolution(char **str, t_cub *cub);
+void	ft_color_resolution(char *str, t_cub *cub);
 int		ft_copy(char **line, char **buff);
 int		ft_copy_map(char *str, t_cub *cub);
 int		ft_cub(char *str, t_cub *cub);
@@ -207,7 +207,7 @@ void	ft_ippray(t_cub *cub);
 int		ft_key_press(int keycode, t_cub *cub);
 int		ft_key_release(int keycode, t_cub *cub);
 void	ft_left_right(t_cub *cub);
-void	ft_map(char *str, t_cub *cub);
+int		ft_map(char **map_lines, t_cub *cub);
 int		ft_mlx(t_cub *cub);
 int		ft_nb_comma(const char *str);
 int		ft_parse_map(char *file, t_cub *cub);
@@ -230,12 +230,18 @@ char	*ft_strtrim(char const *s1, char const *set);
 int		ft_atoi(const char *nptr);
 void	ft_swap(t_cub *cub);
 void	ft_texture(char *str, t_cub *cub);
-int		ft_valid_map(char *str, t_cub *cub);
 void	ft_verify_errors(t_cub *cub);
-int		ft_walls(t_cub *cub);
-int		ft_walls_util(char *str);
 int		get_next_line(int fd, char **line, t_cub *cub);
 int		ft_has_texture_paths(t_cub *cub);
 int		ft_has_colors(t_cub *cub);
+int		ft_is_map_space(char c);
+int		ft_to_unsigned(int n);
+char	ft_gchar(char *str, int index);
+int		has_left_empty_space(char c, char *line, char *prev_line, char *next_line, int index);
+int		has_top_empty_space(char c, char *line, char *prev_line, char *next_line, int index);
+int		has_right_empty_space(char c, char *line, char *prev_line, char *next_line, int index);
+int		has_bottom_empty_space(char c, char *line, char *prev_line, char *next_line, int index);
+
+
 
 #endif

@@ -1,0 +1,8 @@
+C 0,0,0
+NO      ./textures/wallpink.xpm
+SO ./textures/wallorange.xpm
+EA ./textures/wallpink.xpm
+WE ./textures/wallorange.xpm
+
+S ./textures/tardis.xpm
+F  000, 000, 00

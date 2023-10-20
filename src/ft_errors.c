@@ -6,7 +6,7 @@
 /*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:07:17 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/10/03 19:38:15 by kmatos-s         ###   ########.fr       */
+/*   Updated: 2023/10/19 21:36:04 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,8 +55,6 @@ void	ft_error2(t_cub *cub)
 
 void	ft_verify_errors(t_cub *cub)
 {
-	if (ft_walls(cub) == 1)
-		ft_error(cub, "Map not surrounded by 1\n");
 	if (cub->depart == 'x')
 		ft_error(cub, "No player\n");
 	if (cub->indic2 != 6)

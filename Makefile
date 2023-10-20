@@ -4,6 +4,8 @@ SRC =	ft_errors.c \
 		ft_init_2.c \
 		ft_init.c \
 		ft_keys.c \
+		ft_validate_map.c \
+		ft_validate_map_assertions.c \
 		ft_parsing_map.c \
 		ft_parsing.c \
 		ft_raycast_more.c \
@@ -11,6 +13,7 @@ SRC =	ft_errors.c \
 		ft_raycast_moves.c \
 		ft_sprites.c \
 		ft_utils_2.c \
+		ft_utils_3.c \
 		ft_utils_save.c \
 		ft_utils.c \
 		ft_split.c \
