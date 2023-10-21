@@ -6,7 +6,7 @@
 /*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/10/16 21:36:19 by kmatos-s          #+#    #+#             */
-/*   Updated: 2023/10/20 20:47:20 by kmatos-s         ###   ########.fr       */
+/*   Updated: 2023/10/20 21:05:08 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,11 +41,11 @@ static int	is_valid_map_line(char *line, char *prev_line, char *next_line)
 	while (line[i])
 	{
 		if (
-			has_empty_space_around('0', line, prev_line, next_line, i) ||
-			has_empty_space_around('N', line, prev_line, next_line, i) ||
-			has_empty_space_around('W', line, prev_line, next_line, i) ||
-			has_empty_space_around('S', line, prev_line, next_line, i) ||
-			has_empty_space_around('E', line, prev_line, next_line, i)
+			has_empty_space_around('0', line, prev_line, next_line, i)
+			|| has_empty_space_around('N', line, prev_line, next_line, i)
+			|| has_empty_space_around('W', line, prev_line, next_line, i)
+			|| has_empty_space_around('S', line, prev_line, next_line, i)
+			|| has_empty_space_around('E', line, prev_line, next_line, i)
 		)
 			return (0);
 		i++;
@@ -62,7 +62,7 @@ static int	count_map_lines(char **map_lines, t_cub *cub)
 	lines = 0;
 	if (!map_lines || !map_lines[i] || !map_lines[i][0])
 		return (0);
-	while (map_lines[i] && map_lines[i][0] != ' ' && map_lines[i][0] != '\t' && map_lines[i][0] != '1' && map_lines[i][0] != '0')
+	while (ft_is_map_start(map_lines[i]))
 		i++;
 	while (map_lines[i])
 	{
@@ -93,7 +93,7 @@ int	ft_map(char **map_lines, t_cub *cub)
 		return (2);
 	while (map_lines[i])
 	{
-		while (map_lines[i] && map_lines[i][0] != ' ' && map_lines[i][0] != '\t' && map_lines[i][0] != '1' && map_lines[i][0] != '0')
+		while (ft_is_map_start(map_lines[i]))
 			i++;
 		line = map_lines[i];
 		prev_line = get_line(map_lines, i - 1);

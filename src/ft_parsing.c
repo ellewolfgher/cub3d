@@ -6,7 +6,7 @@
 /*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:08:03 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/10/20 20:15:05 by kmatos-s         ###   ########.fr       */
+/*   Updated: 2023/10/20 21:24:54 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ char	*strjoin_free(char *s1, char *s2)
 {
 	char	*result;
 
-	result = ft_strjoin(s1,s2);
+	result = ft_strjoin(s1, s2);
 	free(s1);
 	return (result);
 }
