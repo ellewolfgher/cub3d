@@ -6,7 +6,7 @@
 /*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/10/16 21:36:19 by kmatos-s          #+#    #+#             */
-/*   Updated: 2023/10/20 21:05:08 by kmatos-s         ###   ########.fr       */
+/*   Updated: 2023/10/23 19:32:01 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,6 +46,7 @@ static int	is_valid_map_line(char *line, char *prev_line, char *next_line)
 			|| has_empty_space_around('W', line, prev_line, next_line, i)
 			|| has_empty_space_around('S', line, prev_line, next_line, i)
 			|| has_empty_space_around('E', line, prev_line, next_line, i)
+			|| has_empty_space_around('2', line, prev_line, next_line, i)
 		)
 			return (0);
 		i++;
