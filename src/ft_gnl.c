@@ -3,133 +3,102 @@
 /*                                                        :::      ::::::::   */
 /*   ft_gnl.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: k10nn <k10nn@student.42.fr>                +#+  +:+       +#+        */
+/*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2023/09/25 11:07:51 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/10/18 17:14:41 by k10nn            ###   ########.fr       */
+/*   Created: 2022/06/27 23:56:44 by kmatos-s          #+#    #+#             */
+/*   Updated: 2023/10/25 20:12:51 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../inc/cub3d.h"
+#include "cub3d.h"
 
-int	get_next_line(int fd, char **line, t_cub *cub)
+static int	countnl(const char *buffer, int bytes);
+static int	concatenate(char **s, const char *rest);
+static int	deal_with_rest(char **rest, int new_stored);
+
+char	*get_next_line(int fd)
 {
-	static char	*buff = NULL;
-	int			ret;
+	static char	*rest;
+	char		*buffer;
+	char		*str;
+	int			bytes;
 
-	*line = NULL;
-	ret = 1;
-	if (ft_free_buff(&buff, line, cub) == 1)
-		return (0);
-	if (fd < 0 || BUFFER_SIZE <= 0 || !line)
-		return (-1);
-	if (buff)
-		ret = ft_copy(line, &buff);
-	if (ret == 0)
-		return (1);
-	if (buff == NULL)
-		ret = ft_read_and_copy(fd, line, &buff);
-	else
-		ret = read(fd, buff, BUFFER_SIZE);
-	if (ret <= 0)
-		return (ft_eof(ret, &buff, line));
-	return (1);
+	if (BUFFER_SIZE <= 0)
+		return (NULL);
+	buffer = malloc(BUFFER_SIZE + 1);
+	if (!buffer)
+		return (NULL);
+	str = NULL;
+	bytes = read(fd, buffer, BUFFER_SIZE);
+	while (bytes > 0 || ft_strlen(rest))
+	{
+		buffer[bytes] = '\0';
+		rest = ft_strljoin(rest, buffer, ft_strlen(rest) + bytes);
+		if (deal_with_rest(&rest, concatenate(&str, rest)) == -1)
+			return (NULL);
+		if (ft_strchr(str, '\n'))
+			break ;
+		bytes = read(fd, buffer, BUFFER_SIZE);
+	}
+	free(buffer);
+	return (str);
 }
 
-int	ft_check(char *str)
+static int	countnl(const char *buffer, int bytes)
 {
-	int		i;
+	int	i;
 
 	i = 0;
-	while (str[i])
-	{
-		if (str[i] == '\n')
-			return (i);
+	if (!buffer)
+		return (i);
+	while (i < bytes && buffer[i] && buffer[i] != '\n')
 		i++;
-	}
-	return (-1);
+	if (i < bytes && buffer[i] == '\n')
+		i++;
+	return (i);
 }
 
-int ft_copy(char **line, char **buff)
+static int	concatenate(char **s, const char *rest)
 {
-	int		start;
-	char	*temp;
-	char	*line_temp;
+	int		rest_until_nl;
 
-	start = ft_check(*buff);
-	temp = NULL;
-	line_temp = *line;
-    if (start >= 0)
-    {
-        temp = ft_substr(*buff, 0, start);
-        *line = ft_strjoin(*line, temp);
-        free(temp);
-        free(line_temp);
-        *buff = ft_subbuff(*buff, start + 1, ft_strlen(*buff) - start);
-        return 0;
-    }
-    if (*line)
-        temp = *line;
-    *line = ft_strjoin(*line, *buff);
-    free(temp);
-    if (*buff && *line)
-    	return (1);
-	else
-    	return (-1);
-}
-
-// comment: OLD VERSION TO COMPARE IF ERROR
-// int	ft_copy(char **line, char **buff) //25 lines
-// {
-// 	int		start;
-// 	char	*temp;
-// 	char	*line_temp;
-
-// 	start = ft_check(*buff);
-// 	if (start >= 0)
-// 	{
-// 		temp = ft_substr(*buff, 0, start);
-// 		line_temp = *line;
-// 		*line = ft_strjoin(*line, temp);
-// 		free(temp);
-// 		free(line_temp);
-// 		*buff = ft_subbuff(*buff, start + 1, (ft_strlen(*buff) - start));
-// 		return (0);
-// 	}
-// 	else
-// 	{
-// 		temp = NULL;
-// 		if (*line)
-// 			temp = *line;
-// 		*line = ft_strjoin(*line, *buff);
-// 		if (temp)
-// 			free(temp);
-// 		return (1);
-// 	}
-// 	return (-1);
-// }
-
-int	ft_eof(int ret, char **buff, char **line)
-{
-	if (ret == -1)
+	if (!(*rest))
 		return (-1);
-	free(*buff);
-	*buff = NULL;
-	if (*line == NULL)
+	rest_until_nl = countnl(rest, ft_strlen(rest));
+	*s = ft_strljoin(*s, rest, ft_strlen(*s) + rest_until_nl);
+	if (!(*s))
+		return (-1);
+	return (rest_until_nl);
+}
+
+static int	deal_with_rest(char **rest, int new_stored)
+{
+	char	*tmp;
+
+	if (!(*rest) || new_stored == -1)
+		return (-1);
+	if (new_stored < (int)ft_strlen(*rest))
 	{
-		*line = malloc(sizeof(char) * 1);
-		*line[0] = 0;
+		tmp = *rest;
+		*rest += new_stored;
+		*rest = ft_strdup(*rest);
+		if (!(*rest))
+			return (-1);
+		free(tmp);
+		return (0);
 	}
+	free(*rest);
+	*rest = NULL;
 	return (0);
 }
 
-int	ft_free_buff(char **buff, char **line, t_cub *cub)
+char	*ft_strchr(const char *s, int c)
 {
-	if (cub->err == 2 && *buff)
-	{
-		free(*buff);
-		*line = NULL;
-		return (1);
-	}
-	return (0);
+	if (c > 127)
+		c %= 256;
+	while (*s != c && *s != '\0')
+		s++;
+	if (*s == c)
+		return ((char *)s);
+	return (NULL);
 }

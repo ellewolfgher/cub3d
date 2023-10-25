@@ -6,7 +6,7 @@
 /*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:37:11 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/10/20 21:03:08 by kmatos-s         ###   ########.fr       */
+/*   Updated: 2023/10/25 20:12:02 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -221,6 +221,9 @@ void	ft_save(t_cub *cub);
 void	ft_sprite(t_cub *cub);
 void	ft_stepsidedist(t_cub *cub);
 char	*ft_strjoin(char *s1, char *s2);
+char	*ft_strljoin(char *s1, char const *s2, int bytes);
+char	*ft_strdup(const char *s);
+char	*ft_strchr(const char *s, int c);
 int		ft_strlen(const char *str);
 int		ft_strlen_dot(char *str);
 char	*ft_subbuff(char *buff, int start, int len);
@@ -231,7 +234,7 @@ int		ft_atoi(const char *nptr);
 void	ft_swap(t_cub *cub);
 void	ft_texture(char *str, t_cub *cub);
 void	ft_verify_errors(t_cub *cub);
-int		get_next_line(int fd, char **line, t_cub *cub);
+char	*get_next_line(int fd);
 int		ft_has_texture_paths(t_cub *cub);
 int		ft_has_colors(t_cub *cub);
 int		ft_is_map_space(char c);

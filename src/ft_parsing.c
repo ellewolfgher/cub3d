@@ -6,7 +6,7 @@
 /*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:08:03 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/10/20 21:24:54 by kmatos-s         ###   ########.fr       */
+/*   Updated: 2023/10/25 20:26:14 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,31 +21,26 @@ char	*strjoin_free(char *s1, char *s2)
 	return (result);
 }
 
-char	*read_file(int fd, t_cub *cub)
+char	*read_file(int fd)
 {
 	char	*str;
 	char	*file_content;
-	int		ret;
 
-	ret = 1;
 	file_content = NULL;
-	ret = get_next_line(fd, &str, cub);
+	str = get_next_line(fd);
 	file_content = strjoin_free(file_content, str);
-	file_content = strjoin_free(file_content, "\n");
-	free(str);
-	while (ret != 0)
+	while (str)
 	{
-		ret = get_next_line(fd, &str, cub);
-		if (!ret)
+		free(str);
+		str = get_next_line(fd);
+		if (!str)
 		{
 			free(str);
-			break ;
+			return (file_content);
 		}
 		file_content = strjoin_free(file_content, str);
-		file_content = strjoin_free(file_content, "\n");
-		free(str);
 	}
-	file_content = strjoin_free(file_content, "\n");
+	free(str);
 	return (file_content);
 }
 
@@ -60,8 +55,7 @@ void	ft_parsing(char *file, t_cub *cub)
 		ft_error(cub, "Invalid: is a directory\n");
 	if ((fd = open(file, O_RDONLY)) == -1) //Normi: Assignment in control structure
 		ft_error(cub, "Invalid .cub file\n");
-	cub->err = 0;
-	file_content = read_file(fd, cub);
+	file_content = read_file(fd);
 	lines = ft_split(file_content, '\n');
 	cub->err = ft_map(lines, cub);
 	i = 0;
@@ -73,13 +67,18 @@ void	ft_parsing(char *file, t_cub *cub)
 		i++;
 	}
 	free(lines);
-	free(file_content);
 	close(fd);
 	if (!ft_has_texture_paths(cub) || !ft_has_colors(cub))
+	{
+		free(file_content);
 		ft_error(cub, "Parsing error detected\n");
+	}
 	if (cub->sizeline == 0 || cub->nblines == 0)
+	{
+		free(file_content);
 		ft_error(cub, "Map missing\n");
-	ft_parse_map(file, cub);
+	}
+	ft_parse_map(file_content, cub);
 }
 
 void	ft_texture(char *str, t_cub *cub)

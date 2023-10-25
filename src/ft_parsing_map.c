@@ -6,36 +6,35 @@
 /*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:08:00 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/10/20 20:59:42 by kmatos-s         ###   ########.fr       */
+/*   Updated: 2023/10/25 20:26:49 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../inc/cub3d.h"
 
-int	ft_parse_map(char *file, t_cub *cub)
+int	ft_parse_map(char *file_content, t_cub *cub)
 {
-	int			fd;
-	int			ret;
-	char		*str;
+	int		i;
+	char	**lines;
 
-	ret = 1;
-	str = NULL;
-	fd = open(file, O_RDONLY);
 	cub->map = malloc(sizeof(char *) * cub->nblines);
 	if (!cub->map)
 		return (0);
-	while (ret != 0)
+	i = 0;
+	lines = ft_split(file_content, '\n');
+	while (lines[i])
 	{
-		ret = get_next_line(fd, &str, cub);
-		if (!(str[0] != ' ' && str[0] != '\t'
-				&& str[0] != '1' && str[0] != '0'))
+		if (!(lines[i][0] != ' ' && lines[i][0] != '\t'
+				&& lines[i][0] != '1' && lines[i][0] != '0'))
 		{
 			cub->count++;
-			ft_copy_map(str, cub);
+			ft_copy_map(lines[i], cub);
 		}
-		free(str);
+		free(lines[i]);
+		i++;
 	}
-	close(fd);
+	free(lines);
+	free(file_content);
 	ft_init_sprite(cub);
 	return (0);
 }
