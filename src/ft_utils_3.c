@@ -6,7 +6,7 @@
 /*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/10/19 20:43:15 by kmatos-s          #+#    #+#             */
-/*   Updated: 2023/10/23 19:29:06 by kmatos-s         ###   ########.fr       */
+/*   Updated: 2023/10/25 20:46:54 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,8 +40,7 @@ char	ft_gchar(char *str, int index)
 
 int	ft_is_map_start(char *str)
 {
-	if (str && str[0] != ' ' && str[0] != '\t'
-		&& str[0] != '1' && str[0] != '0')
+	if (str && str[0] != ' ' && str[0] != '1' && str[0] != '0')
 		return (1);
 	return (0);
 }

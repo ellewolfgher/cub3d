@@ -6,7 +6,7 @@
 /*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:08:00 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/10/25 20:26:49 by kmatos-s         ###   ########.fr       */
+/*   Updated: 2023/10/25 20:46:43 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,8 +24,7 @@ int	ft_parse_map(char *file_content, t_cub *cub)
 	lines = ft_split(file_content, '\n');
 	while (lines[i])
 	{
-		if (!(lines[i][0] != ' ' && lines[i][0] != '\t'
-				&& lines[i][0] != '1' && lines[i][0] != '0'))
+		if (!ft_is_map_start(lines[i]))
 		{
 			cub->count++;
 			ft_copy_map(lines[i], cub);
