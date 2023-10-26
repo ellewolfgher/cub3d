@@ -6,7 +6,7 @@
 /*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/10/16 21:36:19 by kmatos-s          #+#    #+#             */
-/*   Updated: 2023/10/23 19:32:01 by kmatos-s         ###   ########.fr       */
+/*   Updated: 2023/10/25 21:19:43 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,14 +40,12 @@ static int	is_valid_map_line(char *line, char *prev_line, char *next_line)
 	i = 0;
 	while (line[i])
 	{
-		if (
-			has_empty_space_around('0', line, prev_line, next_line, i)
-			|| has_empty_space_around('N', line, prev_line, next_line, i)
-			|| has_empty_space_around('W', line, prev_line, next_line, i)
-			|| has_empty_space_around('S', line, prev_line, next_line, i)
-			|| has_empty_space_around('E', line, prev_line, next_line, i)
-			|| has_empty_space_around('2', line, prev_line, next_line, i)
-		)
+		if (has_empty_space_around(
+				line,
+				prev_line,
+				next_line,
+				i
+			))
 			return (0);
 		i++;
 	}
@@ -58,6 +56,7 @@ static int	count_map_lines(char **map_lines, t_cub *cub)
 {
 	int		i;
 	int		lines;
+	int		line_length;
 
 	i = 0;
 	lines = 0;
@@ -67,6 +66,9 @@ static int	count_map_lines(char **map_lines, t_cub *cub)
 		i++;
 	while (map_lines[i])
 	{
+		line_length = ft_strlen(map_lines[i]);
+		if (line_length > cub->sizeline)
+			cub->sizeline = line_length;
 		lines++;
 		i++;
 	}
@@ -83,8 +85,6 @@ static char	*get_line(char **map_lines, int index)
 
 int	ft_map(char **map_lines, t_cub *cub)
 {
-	int		line_length;
-	char	*line;
 	char	*prev_line;
 	char	*next_line;
 	int		i;
@@ -96,20 +96,16 @@ int	ft_map(char **map_lines, t_cub *cub)
 	{
 		while (ft_is_map_start(map_lines[i]))
 			i++;
-		line = map_lines[i];
 		prev_line = get_line(map_lines, i - 1);
 		next_line = get_line(map_lines, i + 1);
 		if (!has_line_valid_map_chars(prev_line))
 			prev_line = NULL;
 		if (!has_line_valid_map_chars(next_line))
 			next_line = NULL;
-		if (!has_line_valid_map_chars(line))
+		if (!has_line_valid_map_chars(map_lines[i]))
 			return (2);
-		if (!is_valid_map_line(line, prev_line, next_line))
+		if (!is_valid_map_line(map_lines[i], prev_line, next_line))
 			return (2);
-		line_length = ft_strlen(map_lines[i]);
-		if (line_length > cub->sizeline)
-			cub->sizeline = line_length;
 		i++;
 	}
 	return (0);

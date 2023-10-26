@@ -6,29 +6,23 @@
 /*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:08:03 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/10/25 20:26:14 by kmatos-s         ###   ########.fr       */
+/*   Updated: 2023/10/25 21:25:32 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../inc/cub3d.h"
 
-char	*strjoin_free(char *s1, char *s2)
-{
-	char	*result;
-
-	result = ft_strjoin(s1, s2);
-	free(s1);
-	return (result);
-}
-
 char	*read_file(int fd)
 {
 	char	*str;
 	char	*file_content;
+	char	*temp;
 
 	file_content = NULL;
 	str = get_next_line(fd);
-	file_content = strjoin_free(file_content, str);
+	temp = file_content;
+	file_content = ft_strjoin(file_content, str);
+	free(temp);
 	while (str)
 	{
 		free(str);
@@ -38,7 +32,9 @@ char	*read_file(int fd)
 			free(str);
 			return (file_content);
 		}
-		file_content = strjoin_free(file_content, str);
+		temp = file_content;
+		file_content = ft_strjoin(file_content, str);
+		free(temp);
 	}
 	free(str);
 	return (file_content);
