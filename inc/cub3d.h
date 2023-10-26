@@ -6,7 +6,7 @@
 /*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:37:11 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/10/25 21:14:18 by kmatos-s         ###   ########.fr       */
+/*   Updated: 2023/10/26 20:55:29 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -145,6 +145,7 @@ typedef struct s_cub
 	char			depart;
 	int				dx;
 	int				dy;
+	int				exit_code;
 	int				indic2;
 	int				indic3;
 	int				save;
@@ -170,11 +171,9 @@ int		ft_atoi2(const char *str, t_cub *cub);
 int		ft_atoi3(const char *str, t_cub *cub);
 void	ft_calc(t_cub *cub, int i);
 int		ft_charinstr(char *str, char c);
-int		ft_check(char *str);
 int		ft_check_save(char *str);
 int		ft_color_column(t_cub *cub);
 void	ft_color_resolution(char *str, t_cub *cub);
-int		ft_copy(char **line, char **buff);
 int		ft_copy_map(char *str, t_cub *cub);
 int		ft_cub(char *str, t_cub *cub);
 int		ft_depart(char c, t_cub *cub, int i, int j);
@@ -184,12 +183,10 @@ void	ft_draw_spr(t_cub *cub, int y, int texx, int stripe);
 void	ft_draw_texture(t_cub *cub, int x, int y);
 void	ft_drawstartend(t_cub *cub);
 int		ft_emptyline(char *str);
-int		ft_eof(int ret, char **buff, char **line);
 void	ft_error(t_cub *cub, char *str);
 void	ft_error2(t_cub *cub);
 int		ft_exit(t_cub *cub);
 void	ft_forward_back(t_cub *cub);
-int		ft_free_buff(char **buff, char **line, t_cub *cub);
 void	ft_get_texture(t_cub *cub);
 void	ft_get_texture_adress(t_cub *cub);
 void	ft_header(t_cub *cub, int fd);
@@ -214,7 +211,6 @@ int		ft_parse_map(char *file, t_cub *cub);
 void	ft_parsing(char *file, t_cub *cub);
 int		ft_path_texture(char *str, char **text, t_cub *cub, int j);
 int		ft_raycasting(t_cub *cub);
-int		ft_read_and_copy(int fd, char **line, char **buff);
 void	ft_rotate_left(t_cub *cub, double olddirx);
 void	ft_rotate_right_left(t_cub *cub);
 void	ft_save(t_cub *cub);
@@ -226,7 +222,6 @@ char	*ft_strdup(const char *s);
 char	*ft_strchr(const char *s, int c);
 int		ft_strlen(const char *str);
 int		ft_strlen_dot(char *str);
-char	*ft_subbuff(char *buff, int start, int len);
 char	*ft_substr(char const *s, unsigned int start, size_t len);
 char	**ft_split(char const *s, char c);
 char	*ft_strtrim(char const *s1, char const *set);

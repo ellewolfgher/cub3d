@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_keys.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ewolfghe <ewolfghe@student.42.fr>          +#+  +:+       +#+        */
+/*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:07:58 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/09/25 11:33:45 by ewolfghe         ###   ########.fr       */
+/*   Updated: 2023/10/26 20:56:38 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ int	ft_key_press(int keycode, t_cub *cub)
 	else if (keycode == ROTATE_RIGHT)
 		cub->data.rotate_right = 1;
 	else if (keycode == 65307)
-		ft_error(cub, "Jk\n");
+		ft_exit(cub);
 	return (1);
 }
 
