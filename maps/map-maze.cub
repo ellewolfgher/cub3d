@@ -3,7 +3,7 @@ SO ./textures/eagle.xpm
 EA ./textures/red.xpm
 WE ./textures/purplestone.xpm
 
-S ./textures/tardis.xpm
+S ./textures/tonneau.xpm
 
 F 139,69,19
 C 135, 206, 235
