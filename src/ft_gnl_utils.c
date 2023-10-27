@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_gnl_utils.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: k10nn <k10nn@student.42.fr>                +#+  +:+       +#+        */
+/*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:07:20 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/10/18 17:00:10 by k10nn            ###   ########.fr       */
+/*   Updated: 2023/10/25 20:12:05 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,38 +70,46 @@ char	*ft_strjoin(char *s1, char *s2)
 	return (str);
 }
 
-char	*ft_subbuff(char *buff, int start, int len)
+char	*ft_strljoin(char *s1, char const *s2, int bytes)
 {
+	char	*new_str;
 	int		i;
-	char	*str;
 
-	str = NULL;
-	str = ft_strjoin(str, buff);
+	new_str = malloc(sizeof(char) * bytes + 1);
+	if (!new_str)
+		return (NULL);
 	i = 0;
-	while (str[i] != '\0' && i < len)
+	while (s1 != NULL && *s1 && (bytes - i))
 	{
-		buff[i] = str[start];
+		new_str[i] = *s1;
 		i++;
-		start++;
+		s1++;
 	}
-	buff[i] = 0;
-	free(str);
-	return (buff);
+	free(s1 - i);
+	while (s2 != NULL && *s2 && (bytes - i))
+	{
+		new_str[i] = *s2;
+		i++;
+		s2++;
+	}
+	new_str[i] = '\0';
+	return (new_str);
 }
 
-int	ft_read_and_copy(int fd, char **line, char **buff)
+char	*ft_strdup(const char *s)
 {
-	int	ret;
-	
-	*buff = malloc(sizeof(char) * BUFFER_SIZE + 1);
-	if (!*buff)
-		return (-1);
-	ret = read(fd, *buff, BUFFER_SIZE);	
-	while (ret > 0)
+	int		i;
+	char	*copy;
+
+	i = 0;
+	copy = (char *)malloc(sizeof(char) * ft_strlen(s) + 1);
+	if (!copy)
+		return (NULL);
+	while (s[i] != '\0')
 	{
-		(*buff)[ret] = '\0';
-		if (!ft_copy(line, buff))
-			return (1);
+		copy[i] = s[i];
+		i++;
 	}
-	return (ret);
+	copy[i] = '\0';
+	return (copy);
 }
