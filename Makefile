@@ -50,7 +50,7 @@ $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c | .gitignore
 		${CC} $(CFLAGS) -I $(INC_DIR) -I $(MLX_DIR) -c $< -o $@
 
 valgrind: all
-	valgrind --leak-check=full --show-leak-kinds=all --suppressions=mlx.supp ./$(NAME) maps/map-pdf.cub
+	valgrind --leak-check=full --show-leak-kinds=all ./$(NAME) maps/map-pdf.cub
 
 .gitignore:
 		@echo $(NAME) > .gitignore
