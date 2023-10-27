@@ -6,7 +6,7 @@
 /*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:07:17 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/10/03 19:38:15 by kmatos-s         ###   ########.fr       */
+/*   Updated: 2023/10/26 20:51:02 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,7 @@ void	ft_error(t_cub *cub, char *str)
 		while (++i < cub->nblines)
 			free(cub->map[i]);
 	}
+	cub->exit_code = 2;
 	ft_error2(cub);
 }
 
@@ -55,8 +56,6 @@ void	ft_error2(t_cub *cub)
 
 void	ft_verify_errors(t_cub *cub)
 {
-	if (ft_walls(cub) == 1)
-		ft_error(cub, "Map not surrounded by 1\n");
 	if (cub->depart == 'x')
 		ft_error(cub, "No player\n");
 	if (cub->indic2 != 6)
@@ -71,8 +70,6 @@ void	ft_verify_errors(t_cub *cub)
 
 int	ft_exit(t_cub *cub)
 {
-	if (cub->indic3 == 0)
-		ft_error(cub, "Jk\n");
 	if (cub->data.img)
 		mlx_destroy_image(cub->data.mlx_ptr, cub->data.img);
 	if (cub->data.img2)
@@ -94,5 +91,5 @@ int	ft_exit(t_cub *cub)
 		mlx_destroy_display(cub->data.mlx_ptr);
 		free(cub->data.mlx_ptr);
 	}
-	exit(0);
+	exit(cub->exit_code);
 }

@@ -6,7 +6,7 @@
 /*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:08:17 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/09/27 20:44:26 by kmatos-s         ###   ########.fr       */
+/*   Updated: 2023/10/19 21:13:01 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,20 +55,6 @@ int	ft_depart(char c, t_cub *cub, int i, int j)
 		cub->dx = i;
 		cub->dy = j;
 		return (1);
-	}
-	return (0);
-}
-
-int	ft_walls_util(char *str)
-{
-	int	i;
-
-	i = 0;
-	while (str[i] != '\0')
-	{
-		if (str[i] != '1')
-			return (1);
-		i++;
 	}
 	return (0);
 }

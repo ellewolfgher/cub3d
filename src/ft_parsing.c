@@ -6,69 +6,75 @@
 /*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:08:03 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/10/09 19:58:51 by kmatos-s         ###   ########.fr       */
+/*   Updated: 2023/10/25 21:25:32 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../inc/cub3d.h"
 
+char	*read_file(int fd)
+{
+	char	*str;
+	char	*file_content;
+	char	*temp;
+
+	file_content = NULL;
+	str = get_next_line(fd);
+	temp = file_content;
+	file_content = ft_strjoin(file_content, str);
+	free(temp);
+	while (str)
+	{
+		free(str);
+		str = get_next_line(fd);
+		if (!str)
+		{
+			free(str);
+			return (file_content);
+		}
+		temp = file_content;
+		file_content = ft_strjoin(file_content, str);
+		free(temp);
+	}
+	free(str);
+	return (file_content);
+}
+
 void	ft_parsing(char *file, t_cub *cub)
 {
-	int			fd;
-	int			ret;
-	char		*str;
+	int		fd;
+	char	*file_content;
+	char	**lines;
+	int		i;
 
-	ret = 1;
-	str = NULL;
 	if ((fd = open(file, O_DIRECTORY)) != -1) //identifier "O_DIRECTORY" is undefined
 		ft_error(cub, "Invalid: is a directory\n");
 	if ((fd = open(file, O_RDONLY)) == -1) //Normi: Assignment in control structure
 		ft_error(cub, "Invalid .cub file\n");
-	cub->err = 0;
-	while (ret != 0)
+	file_content = read_file(fd);
+	lines = ft_split(file_content, '\n');
+	cub->err = ft_map(lines, cub);
+	i = 0;
+	while (lines[i])
 	{
-		ret = get_next_line(fd, &str, cub);
-		if (!ret)
-		{
-			free(str);
-			break ;
-		}
-		ft_color_resolution(&str, cub);
-		ft_texture(str, cub);
-		ft_map(str, cub);
-		free(str);
+		ft_color_resolution(lines[i], cub);
+		ft_texture(lines[i], cub);
+		free(lines[i]);
+		i++;
 	}
+	free(lines);
 	close(fd);
 	if (!ft_has_texture_paths(cub) || !ft_has_colors(cub))
+	{
+		free(file_content);
 		ft_error(cub, "Parsing error detected\n");
+	}
 	if (cub->sizeline == 0 || cub->nblines == 0)
+	{
+		free(file_content);
 		ft_error(cub, "Map missing\n");
-	ft_parse_map(file, cub);
-}
-
-int	ft_walls(t_cub *cub)
-{
-	int	i;
-
-	i = 0;
-	while (i < cub->nblines)
-	{
-		if (cub->map[i][0] != '1')
-			return (1);
-		i++;
 	}
-	i = 0;
-	while (i < cub->nblines)
-	{
-		if (cub->map[i][cub->sizeline - 1] != '1')
-			return (1);
-		i++;
-	}
-	if (ft_walls_util(cub->map[0]) == 1)
-		return (1);
-	if (ft_walls_util(cub->map[cub->nblines - 1]) == 1)
-		return (1);
-	return (0);
+	ft_parse_map(file_content, cub);
 }
 
 void	ft_texture(char *str, t_cub *cub)
@@ -124,13 +130,13 @@ int	ft_path_texture(char *str, char **text, t_cub *cub, int j) //Normi: 25 lines
 	return (0);
 }
 
-void	ft_color_resolution(char **str, t_cub *cub)
+void	ft_color_resolution(char *str, t_cub *cub)
 {
 	cub->i = 1;
-	if (!str || !*str || !**str)
+	if (!str || !*str)
 		return ;
-	if (**str == 'F')
-		cub->f = ft_atoi3(*str, cub);
-	else if (**str == 'C')
-		cub->c = ft_atoi3(*str, cub);
+	if (*str == 'F')
+		cub->f = ft_atoi3(str, cub);
+	else if (*str == 'C')
+		cub->c = ft_atoi3(str, cub);
 }
