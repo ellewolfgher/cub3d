@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
+/*   By: k10nn <k10nn@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:37:11 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/10/26 20:55:29 by kmatos-s         ###   ########.fr       */
+/*   Updated: 2023/10/27 20:29:10 by k10nn            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@
 # include <fcntl.h>
 # include <string.h>
 # include <math.h>
-# include "../minilibx-linux/mlx.h"
+# include "../mlx/mlx.h"
 
 # define ROTATE_LEFT	65361
 # define ROTATE_RIGHT	65363

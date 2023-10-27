@@ -1,11 +1,11 @@
-C 0,0,0
-NO      ./textures/wallpink.xpm
-SO ./textures/wallorange.xpm
-EA ./textures/wallpink.xpm
-WE ./textures/wallorange.xpm
+NO ./textures/brown.xpm
+SO ./textures/brown.xpm
+EA ./textures/demon.xpm
+WE ./textures/demon.xpm
+S ./textures/temple.xpm
 
-S ./textures/tardis.xpm
-F  000, 000, 00
+C  20,14,18
+F  73, 53, 55
 
 
 

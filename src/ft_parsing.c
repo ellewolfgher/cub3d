@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_parsing.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
+/*   By: k10nn <k10nn@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:08:03 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/10/25 21:25:32 by kmatos-s         ###   ########.fr       */
+/*   Updated: 2023/10/27 20:31:50 by k10nn            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,9 +48,9 @@ void	ft_parsing(char *file, t_cub *cub)
 	int		i;
 
 	if ((fd = open(file, O_DIRECTORY)) != -1) //identifier "O_DIRECTORY" is undefined
-		ft_error(cub, "Invalid: is a directory\n");
+		ft_error(cub, "Error!\nInvalid: is a directory\n");
 	if ((fd = open(file, O_RDONLY)) == -1) //Normi: Assignment in control structure
-		ft_error(cub, "Invalid .cub file\n");
+		ft_error(cub, "Error!\nInvalid .cub file\n");
 	file_content = read_file(fd);
 	lines = ft_split(file_content, '\n');
 	cub->err = ft_map(lines, cub);
@@ -67,12 +67,12 @@ void	ft_parsing(char *file, t_cub *cub)
 	if (!ft_has_texture_paths(cub) || !ft_has_colors(cub))
 	{
 		free(file_content);
-		ft_error(cub, "Parsing error detected\n");
+		ft_error(cub, "Error!\nParsing error detected\n");
 	}
 	if (cub->sizeline == 0 || cub->nblines == 0)
 	{
 		free(file_content);
-		ft_error(cub, "Map missing\n");
+		ft_error(cub, "Error!\nMap missing\n");
 	}
 	ft_parse_map(file_content, cub);
 }
