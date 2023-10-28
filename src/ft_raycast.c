@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_raycast.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: k10nn <k10nn@student.42.fr>                +#+  +:+       +#+        */
+/*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:08:12 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/10/27 20:32:10 by k10nn            ###   ########.fr       */
+/*   Updated: 2023/10/27 21:29:45 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,46 +37,29 @@ int	ft_raycasting(t_cub *cub)
 
 void	ft_get_texture(t_cub *cub)
 {
-	cub->texture[DIR_SO].img = mlx_xpm_file_to_image(cub->data.mlx_ptr, \
-			cub->no, &(cub->texture[DIR_SO].width), &(cub->texture[DIR_SO].height));			
-	if (!cub->texture[DIR_SO].img)
-		ft_error(cub, "Error!\nTexture SO\n");
-	cub->texture[DIR_NO].img = mlx_xpm_file_to_image(cub->data.mlx_ptr, \
-			cub->so, &(cub->texture[DIR_NO].width),	&(cub->texture[DIR_NO].height));
-	if (!cub->texture[DIR_NO].img)
-		ft_error(cub, "Error!\nTexture NO\n");
-	cub->texture[DIR_EA].img = mlx_xpm_file_to_image(cub->data.mlx_ptr, \
-			cub->we, &(cub->texture[DIR_EA].width), &(cub->texture[DIR_EA].height));
-	if (!cub->texture[DIR_EA].img)
-		ft_error(cub, "Error!\nTexture EA\n");
-	cub->texture[DIR_WE].img = mlx_xpm_file_to_image(cub->data.mlx_ptr, \
-			cub->ea, &(cub->texture[DIR_WE].width), &(cub->texture[DIR_WE].height));
-	if (!cub->texture[DIR_WE].img)
-		ft_error(cub, "Error!\nTexture WE\n");
-	cub->texture[DIR_SP].img = mlx_xpm_file_to_image(cub->data.mlx_ptr, \
-			cub->sp, &(cub->texture[DIR_SP].width), &(cub->texture[DIR_SP].height));
-	if (!cub->texture[DIR_SP].img)
-		ft_error(cub, "Error!\nTexture S\n");
-	ft_get_texture_adress(cub);
+	ft_xpm_to_texture(cub->no, DIR_SO, cub);
+	ft_xpm_to_texture(cub->so, DIR_NO, cub);
+	ft_xpm_to_texture(cub->we, DIR_EA, cub);
+	ft_xpm_to_texture(cub->ea, DIR_WE, cub);
+	ft_xpm_to_texture(cub->sp, DIR_SP, cub);
 }
 
-void	ft_get_texture_adress(t_cub *cub)
+void	ft_xpm_to_texture(char *filename, int texture_id, t_cub *cub)
 {
-	cub->texture[DIR_SO].addr = (int *)mlx_get_data_addr(cub->texture[DIR_SO].img,
-			&cub->texture[DIR_SO].bits_per_pixel,
-			&cub->texture[DIR_SO].line_length, &cub->texture[DIR_SO].endian);
-	cub->texture[DIR_NO].addr = (int *)mlx_get_data_addr(cub->texture[DIR_NO].img,
-			&cub->texture[DIR_NO].bits_per_pixel,
-			&cub->texture[DIR_NO].line_length, &cub->texture[DIR_NO].endian);
-	cub->texture[DIR_EA].addr = (int *)mlx_get_data_addr(cub->texture[DIR_EA].img,
-			&cub->texture[DIR_EA].bits_per_pixel,
-			&cub->texture[DIR_EA].line_length, &cub->texture[DIR_EA].endian);
-	cub->texture[DIR_WE].addr = (int *)mlx_get_data_addr(cub->texture[DIR_WE].img,
-			&cub->texture[DIR_WE].bits_per_pixel,
-			&cub->texture[DIR_WE].line_length, &cub->texture[DIR_WE].endian);
-	cub->texture[DIR_SP].addr = (int *)mlx_get_data_addr(cub->texture[DIR_SP].img,
-			&cub->texture[DIR_SP].bits_per_pixel,
-			&cub->texture[DIR_SP].line_length, &cub->texture[DIR_SP].endian);
+	cub->texture[texture_id].img = mlx_xpm_file_to_image(
+			cub->data.mlx_ptr,
+			filename,
+			&(cub->texture[texture_id].width),
+			&(cub->texture[texture_id].height)
+			);
+	if (!cub->texture[texture_id].img)
+		ft_error(cub, "Loading texture\n");
+	cub->texture[texture_id].addr = (int *)mlx_get_data_addr(
+			cub->texture[texture_id].img,
+			&cub->texture[texture_id].bits_per_pixel,
+			&cub->texture[texture_id].line_length,
+			&cub->texture[texture_id].endian
+			);
 }
 
 void	ft_draw_texture(t_cub *cub, int x, int y)

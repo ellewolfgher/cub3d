@@ -6,7 +6,7 @@
 /*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:08:14 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/09/25 21:00:09 by kmatos-s         ###   ########.fr       */
+/*   Updated: 2023/10/27 21:45:30 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,18 +45,17 @@ void	ft_draw_spr(t_cub *cub, int y, int texx, int stripe)
 {
 	int		d;
 	int		texy;
+	int		pixel;
+	int		pixel_position;
 
 	while (y < cub->s.drawendy)
 	{
 		d = (y) * 256 - cub->ry * 128 + cub->s.spriteheight * 128;
 		texy = ((d * cub->texture[DIR_SP].height) / cub->s.spriteheight) / 256;
-		if (cub->texture[DIR_SP].addr[texy * cub->texture[DIR_SP].line_length / 4 \
-			+ texx] != -16777216)
-		{
-			cub->data.addr[y * cub->data.line_length / 4 + stripe] \
-				= cub->texture[DIR_SP].addr[texy * cub->texture[DIR_SP].line_length \
-				/ 4 + texx];
-		}
+		pixel_position = texy * cub->texture[DIR_SP].line_length / 4 + texx;
+		pixel = cub->texture[DIR_SP].addr[pixel_position];
+		if (pixel != -16777216)
+			cub->data.addr[y * cub->data.line_length / 4 + stripe] = pixel;
 		y++;
 	}
 }

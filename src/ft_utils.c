@@ -6,7 +6,7 @@
 /*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:08:23 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/09/29 21:41:37 by kmatos-s         ###   ########.fr       */
+/*   Updated: 2023/10/27 21:44:46 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,32 +40,6 @@ int	ft_atoi2(const char *str, t_cub *cub)
 	return (sum);
 }
 
-
-static unsigned long create_rgb(int r, int g, int b)
-{
-    return ((r & 0xff) << 16) + ((g & 0xff) << 8) + (b & 0xff);
-}
-
-int	is_valid_rgb(int v)
-{
-	if (v > 255 || v < 0)
-		return (0);
-	return (1);
-}
-
-int	ft_trim_and_atoi(const char *str, const char *set)
-{
-	char	*value;
-	int		converted;
-
-	if (!str)
-		return (0);
-	value = ft_strtrim(str, set);
-	converted = ft_atoi(value);
-	free(value);
-	return (converted);
-}
-
 int	ft_atoi3(const char *str, t_cub *cub)
 {
 	int		r;
@@ -82,7 +56,7 @@ int	ft_atoi3(const char *str, t_cub *cub)
 	r = ft_trim_and_atoi(rgb[0], " CF\t\n\r\v\f");
 	g = ft_trim_and_atoi(rgb[1], " \t\n\r\v\f");
 	b = ft_trim_and_atoi(rgb[2], " \t\n\r\v\f");
-	if (!is_valid_rgb(r) || !is_valid_rgb(g) || !is_valid_rgb(b))
+	if (!ft_is_valid_rgb(r) || !ft_is_valid_rgb(g) || !ft_is_valid_rgb(b))
 		cub->err = 2;
 	cub->indic2 = 6;
 	i = 0;
@@ -92,7 +66,7 @@ int	ft_atoi3(const char *str, t_cub *cub)
 		i++;
 	}
 	free(rgb);
-	return (create_rgb(r,g,b));
+	return (ft_create_rgb(r, g, b));
 }
 
 static int	ft_atoi3_validate(const char *str, t_cub *cub)

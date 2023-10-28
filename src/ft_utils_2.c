@@ -6,7 +6,7 @@
 /*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:08:17 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/10/19 21:13:01 by kmatos-s         ###   ########.fr       */
+/*   Updated: 2023/10/27 21:38:35 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,18 +71,13 @@ void	ft_swap(t_cub *cub)
 	cub->data.addr2 = tmp;
 }
 
-int	ft_has_texture_paths(t_cub *cub)
+int	ft_has_texture_and_colors(t_cub *cub)
 {
 	if (!cub->no || !cub->so || !cub->we || !cub->ea || !cub->sp)
 	{
 		cub->err = 2;
 		return (0);
 	}
-	return (1);
-}
-
-int	ft_has_colors(t_cub *cub)
-{
 	if (cub->f == -1 || cub->err == 2 || cub->c == -1)
 	{
 		cub->err = 2;

@@ -14,6 +14,7 @@ SRC =	ft_errors.c \
 		ft_sprites.c \
 		ft_utils_2.c \
 		ft_utils_3.c \
+		ft_utils_4.c \
 		ft_utils_save.c \
 		ft_utils.c \
 		ft_split.c \

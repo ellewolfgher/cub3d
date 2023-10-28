@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_parsing.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: k10nn <k10nn@student.42.fr>                +#+  +:+       +#+        */
+/*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:08:03 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/10/27 20:31:50 by k10nn            ###   ########.fr       */
+/*   Updated: 2023/10/27 21:39:06 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,29 +42,10 @@ char	*read_file(int fd)
 
 void	ft_parsing(char *file, t_cub *cub)
 {
-	int		fd;
 	char	*file_content;
-	char	**lines;
-	int		i;
 
-	if ((fd = open(file, O_DIRECTORY)) != -1) //identifier "O_DIRECTORY" is undefined
-		ft_error(cub, "Error!\nInvalid: is a directory\n");
-	if ((fd = open(file, O_RDONLY)) == -1) //Normi: Assignment in control structure
-		ft_error(cub, "Error!\nInvalid .cub file\n");
-	file_content = read_file(fd);
-	lines = ft_split(file_content, '\n');
-	cub->err = ft_map(lines, cub);
-	i = 0;
-	while (lines[i])
-	{
-		ft_color_resolution(lines[i], cub);
-		ft_texture(lines[i], cub);
-		free(lines[i]);
-		i++;
-	}
-	free(lines);
-	close(fd);
-	if (!ft_has_texture_paths(cub) || !ft_has_colors(cub))
+	file_content = ft_parse_file(cub, file);
+	if (!ft_has_texture_and_colors(cub))
 	{
 		free(file_content);
 		ft_error(cub, "Error!\nParsing error detected\n");
@@ -100,7 +81,7 @@ void	ft_texture(char *str, t_cub *cub)
 	j++;
 }
 
-int	ft_path_texture(char *str, char **text, t_cub *cub, int j) //Normi: 25 lines
+int	ft_path_texture(char *str, char **text, t_cub *cub, int j)
 {
 	cub->count2 = 0;
 	if (*text != NULL)
