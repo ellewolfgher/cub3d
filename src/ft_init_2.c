@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_init_2.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: k10nn <k10nn@student.42.fr>                +#+  +:+       +#+        */
+/*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:07:53 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/10/27 20:36:06 by k10nn            ###   ########.fr       */
+/*   Updated: 2023/10/27 22:42:53 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,13 +71,13 @@ void	ft_init_ray3(t_cub *cub)
 void	ft_init_texture(t_cub *cub)
 {
 	if (cub->ray.side == 0 && cub->ray.raydirx < 0)
-		cub->t.texdir = DIR_SO;
-	if (cub->ray.side == 0 && cub->ray.raydirx >= 0)
 		cub->t.texdir = DIR_NO;
+	if (cub->ray.side == 0 && cub->ray.raydirx >= 0)
+		cub->t.texdir = DIR_SO;
 	if (cub->ray.side == 1 && cub->ray.raydiry < 0)
-		cub->t.texdir = DIR_EA;
-	if (cub->ray.side == 1 && cub->ray.raydiry >= 0)
 		cub->t.texdir = DIR_WE;
+	if (cub->ray.side == 1 && cub->ray.raydiry >= 0)
+		cub->t.texdir = DIR_EA;
 	if (cub->ray.side == 0)
 		cub->t.wallx = cub->ray.posy + cub->ray.perwalldist \
 						* cub->ray.raydiry;

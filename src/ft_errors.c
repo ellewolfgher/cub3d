@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_errors.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: k10nn <k10nn@student.42.fr>                +#+  +:+       +#+        */
+/*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:07:17 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/10/27 20:33:33 by k10nn            ###   ########.fr       */
+/*   Updated: 2023/10/27 22:42:23 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,14 +75,14 @@ int	ft_exit(t_cub *cub)
 		mlx_destroy_image(cub->data.mlx_ptr, cub->data.img);
 	if (cub->data.img2)
 		mlx_destroy_image(cub->data.mlx_ptr, cub->data.img2);
-	if (cub->texture[DIR_SO].img)
-		mlx_destroy_image(cub->data.mlx_ptr, cub->texture[DIR_SO].img);
 	if (cub->texture[DIR_NO].img)
 		mlx_destroy_image(cub->data.mlx_ptr, cub->texture[DIR_NO].img);
-	if (cub->texture[DIR_EA].img)
-		mlx_destroy_image(cub->data.mlx_ptr, cub->texture[DIR_EA].img);
+	if (cub->texture[DIR_SO].img)
+		mlx_destroy_image(cub->data.mlx_ptr, cub->texture[DIR_SO].img);
 	if (cub->texture[DIR_WE].img)
 		mlx_destroy_image(cub->data.mlx_ptr, cub->texture[DIR_WE].img);
+	if (cub->texture[DIR_EA].img)
+		mlx_destroy_image(cub->data.mlx_ptr, cub->texture[DIR_EA].img);
 	if (cub->texture[DIR_SP].img)
 		mlx_destroy_image(cub->data.mlx_ptr, cub->texture[DIR_SP].img);
 	if (cub->data.mlx_win)

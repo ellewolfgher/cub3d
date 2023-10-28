@@ -6,7 +6,7 @@
 /*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:08:12 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/10/27 21:29:45 by kmatos-s         ###   ########.fr       */
+/*   Updated: 2023/10/27 22:43:57 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,10 +37,10 @@ int	ft_raycasting(t_cub *cub)
 
 void	ft_get_texture(t_cub *cub)
 {
-	ft_xpm_to_texture(cub->no, DIR_SO, cub);
-	ft_xpm_to_texture(cub->so, DIR_NO, cub);
-	ft_xpm_to_texture(cub->we, DIR_EA, cub);
-	ft_xpm_to_texture(cub->ea, DIR_WE, cub);
+	ft_xpm_to_texture(cub->no, DIR_NO, cub);
+	ft_xpm_to_texture(cub->so, DIR_SO, cub);
+	ft_xpm_to_texture(cub->we, DIR_WE, cub);
+	ft_xpm_to_texture(cub->ea, DIR_EA, cub);
 	ft_xpm_to_texture(cub->sp, DIR_SP, cub);
 }
 
@@ -66,7 +66,7 @@ void	ft_draw_texture(t_cub *cub, int x, int y)
 {
 	y = cub->ray.drawstart - 1;
 	ft_init_texture(cub);
-	cub->t.step = 1.0 * cub->texture[DIR_SO].height / cub->ray.lineheight;
+	cub->t.step = 1.0 * cub->texture[DIR_NO].height / cub->ray.lineheight;
 	cub->t.texx = (int)(cub->t.wallx \
 		* (double)cub->texture[cub->t.texdir].width);
 	if (cub->ray.side == 0 && cub->ray.raydirx > 0)

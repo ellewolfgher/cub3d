@@ -6,7 +6,7 @@
 /*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:37:11 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/10/27 21:55:43 by kmatos-s         ###   ########.fr       */
+/*   Updated: 2023/10/27 22:41:38 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,10 +33,10 @@
 # define WINDOW_WIDTH	800
 # define WINDOW_HEIGHT	640
 
-# define DIR_SO	0
-# define DIR_NO	1
-# define DIR_EA	2
-# define DIR_WE	3
+# define DIR_NO	0
+# define DIR_SO	1
+# define DIR_WE	2
+# define DIR_EA	3
 # define DIR_SP	4
 
 typedef struct s_sprxy

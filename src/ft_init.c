@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_init.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: k10nn <k10nn@student.42.fr>                +#+  +:+       +#+        */
+/*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:07:55 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/10/27 20:31:34 by k10nn            ###   ########.fr       */
+/*   Updated: 2023/10/27 22:41:19 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,10 +46,10 @@ void	ft_init_map(t_cub *cub)
 	cub->indic3 = 0;
 	cub->data.img = NULL;
 	cub->data.img2 = NULL;
-	cub->texture[DIR_SO].img = NULL;
 	cub->texture[DIR_NO].img = NULL;
-	cub->texture[DIR_EA].img = NULL;
+	cub->texture[DIR_SO].img = NULL;
 	cub->texture[DIR_WE].img = NULL;
+	cub->texture[DIR_EA].img = NULL;
 	cub->texture[DIR_SP].img = NULL;
 	cub->data.mlx_win = NULL;
 	cub->map = NULL;
