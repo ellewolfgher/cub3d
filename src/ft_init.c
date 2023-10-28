@@ -6,7 +6,7 @@
 /*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:07:55 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/10/27 22:41:19 by kmatos-s         ###   ########.fr       */
+/*   Updated: 2023/10/28 11:54:35 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,6 @@ void	ft_init(t_cub *cub)
 	cub->blankline = 0;
 	cub->errcharmap = 0;
 	cub->multiplayer = 0;
-	cub->exit_code = 0;
 	ft_init_map(cub);
 }
 

@@ -6,7 +6,7 @@
 /*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:07:17 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/10/27 22:42:23 by kmatos-s         ###   ########.fr       */
+/*   Updated: 2023/10/28 11:47:06 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,6 @@ void	ft_error(t_cub *cub, char *str)
 		while (++i < cub->nblines)
 			free(cub->map[i]);
 	}
-	cub->exit_code = 2;
 	ft_error2(cub);
 }
 
@@ -92,5 +91,5 @@ int	ft_exit(t_cub *cub)
 		mlx_destroy_display(cub->data.mlx_ptr);
 		free(cub->data.mlx_ptr);
 	}
-	exit(cub->exit_code);
+	exit(0);
 }
