@@ -6,7 +6,7 @@
 /*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/10/19 20:43:15 by kmatos-s          #+#    #+#             */
-/*   Updated: 2023/10/27 21:09:34 by kmatos-s         ###   ########.fr       */
+/*   Updated: 2023/10/28 13:18:50 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,7 +59,7 @@ char	*ft_parse_file(t_cub *cub, char *file_name)
 	if (fd == -1)
 		ft_error(cub, "Error!\nInvalid .cub file\n");
 	file_content = read_file(fd);
-	lines = ft_split(file_content, '\n');
+	lines = ft_split_inclusive(file_content, '\n');
 	cub->err = ft_map(lines, cub);
 	i = 0;
 	while (lines[i])

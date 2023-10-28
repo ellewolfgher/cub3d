@@ -6,7 +6,7 @@
 /*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:37:11 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/10/28 11:54:37 by kmatos-s         ###   ########.fr       */
+/*   Updated: 2023/10/28 13:21:34 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -222,6 +222,7 @@ int				ft_strlen(const char *str);
 int				ft_strlen_dot(char *str);
 char			*ft_substr(char const *s, unsigned int start, size_t len);
 char			**ft_split(char const *s, char c);
+char			**ft_split_inclusive(char const *s, char c);
 char			*ft_strtrim(char const *s1, char const *set);
 int				ft_atoi(const char *nptr);
 void			ft_swap(t_cub *cub);
