@@ -6,7 +6,7 @@
 /*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/10/19 20:42:58 by kmatos-s          #+#    #+#             */
-/*   Updated: 2023/10/28 14:58:45 by kmatos-s         ###   ########.fr       */
+/*   Updated: 2023/10/28 17:52:21 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ static int	has_left_empty_space(
 	(void)(prev_line);
 	(void)(next_line);
 	if (ft_strchr("0NWSE", line[index])
-		&& ft_is_map_space(line[ft_to_unsigned(index - 1)]))
+		&& ft_is_map_space(ft_gchar(line, index - 1)))
 		return (1);
 	return (0);
 }

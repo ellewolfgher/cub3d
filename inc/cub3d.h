@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ewolfghe <ewolfghe@student.42.fr>          +#+  +:+       +#+        */
+/*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:37:11 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/10/28 15:52:08 by ewolfghe         ###   ########.fr       */
+/*   Updated: 2023/10/28 18:04:14 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -231,7 +231,6 @@ void			ft_verify_errors(t_cub *cub);
 char			*get_next_line(int fd);
 int				ft_has_texture_and_colors(t_cub *cub);
 int				ft_is_map_space(char c);
-int				ft_to_unsigned(int n);
 char			ft_gchar(char *str, int index);
 int				has_empty_space_around(
 					char *line,
