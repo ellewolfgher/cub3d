@@ -25,7 +25,7 @@ SRC =	ft_errors.c \
 NAME = cub3D
 
 MLX_DIR = mlx
-MLX = libmlx.a
+MLX = mlx/libmlx.a
 CC = gcc
 
 CFLAGS = -Wall -Wextra -Werror -g #-fsanitize=address
@@ -39,12 +39,15 @@ DPD = $(addprefix $(OBJ_DIR)/,$(SRC:.c=.d))
 
 .c.o:
 	${CC} ${CFLAGS} -c$< -o ${<:.c=.o}
-all:
+
+all: $(MLX)
 	@$(MAKE) -j $(NAME)
-$(NAME): $(OBJ)
+$(NAME): $(OBJ) 
 		${CC} $(CFLAGS) -o $(NAME) $(OBJ) -L $(MLX_DIR) -lmlx -lm -lbsd -lX11 -lXext
 		@echo $(NAME) : Created !
 
+$(MLX):
+	make -C $(MLX_DIR)
 
 $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c | .gitignore
 		@mkdir -p $(OBJ_DIR)
@@ -58,6 +61,7 @@ valgrind: all
 
 clean:
 	@rm -rf $(OBJ_DIR)
+	@make clean -C $(MLX_DIR)
 	@echo "obj deleted"
 
 fclean:	clean
