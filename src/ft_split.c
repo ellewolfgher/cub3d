@@ -6,7 +6,7 @@
 /*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/06/18 15:10:38 by kmatos-s          #+#    #+#             */
-/*   Updated: 2023/10/28 13:19:53 by kmatos-s         ###   ########.fr       */
+/*   Updated: 2023/10/28 17:12:59 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,7 +84,7 @@ static char	**fill_rows_inclusive(
 		while (*(s + j) != c && *(s + j) != '\0')
 			j++;
 		if (*(s + j) == c && *(s + j - 1) == c)
-			rows[i] = ft_substr(s, 0, j);
+			rows[i] = ft_substr(s, 0, j + 1);
 		if (j > 0)
 		{
 			rows[i] = ft_substr(s, 0, j);
