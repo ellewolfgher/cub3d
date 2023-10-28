@@ -6,7 +6,7 @@
 /*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:08:23 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/10/27 21:44:46 by kmatos-s         ###   ########.fr       */
+/*   Updated: 2023/10/27 21:56:50 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,27 +74,18 @@ static int	ft_atoi3_validate(const char *str, t_cub *cub)
 	char	**rgb;
 	char	*current;
 	int		i;
-	int		j;
 	int		has_error;
 
 	rgb = ft_split(str, ',');
-	i = 0;
+	i = -1;
 	has_error = 0;
-	while (rgb[i])
+	while (rgb[++i])
 	{
-		j = 0;
 		current = ft_strtrim(rgb[i], " CF\t\n\r\v\f");
-		if (!current[j])
+		if (!ft_is_number(current))
 			has_error = 1;
-		while (current[j])
-		{
-			if (current[j] < '0' || current[j] > '9')
-				has_error = 1;
-			j++;
-		}
 		free(current);
 		free(rgb[i]);
-		i++;
 	}
 	free(rgb);
 	if (has_error || i != 3)

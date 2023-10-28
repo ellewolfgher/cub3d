@@ -6,7 +6,7 @@
 /*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:37:11 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/10/27 21:45:58 by kmatos-s         ###   ########.fr       */
+/*   Updated: 2023/10/27 21:55:43 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -246,5 +246,6 @@ void			ft_xpm_to_texture(char *filename, int texture_id, t_cub *cub);
 unsigned long	ft_create_rgb(int r, int g, int b);
 int				ft_is_valid_rgb(int v);
 int				ft_trim_and_atoi(const char *str, const char *set);
+int				ft_is_number(const char *str);
 
 #endif
