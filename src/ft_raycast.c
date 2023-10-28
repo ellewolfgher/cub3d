@@ -6,7 +6,7 @@
 /*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:08:12 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/10/28 15:02:18 by kmatos-s         ###   ########.fr       */
+/*   Updated: 2023/10/28 16:32:33 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,7 @@ void	ft_xpm_to_texture(char *filename, int texture_id, t_cub *cub)
 			&(cub->texture[texture_id].height)
 			);
 	if (!cub->texture[texture_id].img)
-		ft_error(cub, "Loading texture\n");
+		ft_error(cub, "Error!\nLoading texture\n");
 	cub->texture[texture_id].addr = (int *)mlx_get_data_addr(
 			cub->texture[texture_id].img,
 			&cub->texture[texture_id].bits_per_pixel,
