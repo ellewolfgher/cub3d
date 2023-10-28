@@ -6,7 +6,7 @@
 /*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:08:03 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/10/28 17:21:04 by kmatos-s         ###   ########.fr       */
+/*   Updated: 2023/10/28 17:37:17 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,11 +91,17 @@ int	ft_path_texture(char *str, char **text, t_cub *cub, int j)
 	}
 	if (ft_charinstr(str, '.') == 0 || ft_charinstr(str, '/') == 0 \
 			|| ft_strlen_dot(str) <= 2)
+	{
 		cub->err = 2;
+		return (-1);
+	}
 	while (str[j] != '.')
 	{
 		if (str[j] != ' ' && str[j] != '.')
+		{
 			cub->err = 2;
+			return (-1);
+		}
 		j++;
 	}
 	*text = ft_substr(str, j, ft_strlen_dot(str));
