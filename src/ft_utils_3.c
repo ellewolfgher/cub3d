@@ -6,7 +6,7 @@
 /*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/10/19 20:43:15 by kmatos-s          #+#    #+#             */
-/*   Updated: 2023/10/28 18:04:17 by kmatos-s         ###   ########.fr       */
+/*   Updated: 2023/10/28 18:34:09 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,4 +65,28 @@ char	*ft_parse_file(t_cub *cub, char *file_name)
 	free(lines);
 	close(fd);
 	return (file_content);
+}
+
+int	ft_is_map_broken(char **map_lines)
+{
+	int	i;
+	int	j;
+
+	i = 0;
+	while (ft_is_map_start(map_lines[i]))
+		i++;
+	while (map_lines[i])
+	{
+		j = 0;
+		while (map_lines[i] && map_lines[i][0] == '\n')
+		{
+			j++;
+			i++;
+		}
+		if (j > 0 && map_lines[i] && map_lines[i][0] != '\n' && map_lines[i][0])
+			return (1);
+		if (j == 0)
+			i++;
+	}
+	return (0);
 }

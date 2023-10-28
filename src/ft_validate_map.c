@@ -6,7 +6,7 @@
 /*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/10/16 21:36:19 by kmatos-s          #+#    #+#             */
-/*   Updated: 2023/10/28 17:12:52 by kmatos-s         ###   ########.fr       */
+/*   Updated: 2023/10/28 18:44:38 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,8 +66,6 @@ static int	count_map_lines(char **map_lines, t_cub *cub)
 		i++;
 	while (map_lines[i])
 	{
-		if (map_lines[i] && map_lines[i][0] == '\n')
-			return (0);
 		line_length = ft_strlen(map_lines[i]);
 		if (line_length > cub->sizeline)
 			cub->sizeline = line_length;
@@ -92,7 +90,7 @@ int	ft_map(char **map_lines, t_cub *cub)
 	int		i;
 
 	i = 0;
-	if (count_map_lines(map_lines, cub) == 0)
+	if (count_map_lines(map_lines, cub) == 0 || ft_is_map_broken(map_lines))
 		return (2);
 	while (ft_is_map_start(map_lines[i]))
 		i++;
