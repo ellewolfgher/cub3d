@@ -22,9 +22,9 @@ SRC =	ft_errors.c \
 		ft_strtrim.c \
 		main.c
 
-NAME = Cub3D
+NAME = cub3D
 
-MLX_DIR = minilibx-linux
+MLX_DIR = mlx
 MLX = libmlx.a
 CC = gcc
 
