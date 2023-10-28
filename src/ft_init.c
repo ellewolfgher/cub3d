@@ -6,7 +6,7 @@
 /*   By: ewolfghe <ewolfghe@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:07:55 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/10/28 20:16:54 by ewolfghe         ###   ########.fr       */
+/*   Updated: 2023/10/28 20:26:26 by ewolfghe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,9 +80,6 @@ void	ft_init_dir(t_cub *cub)
 
 void	ft_init_sprite(t_cub *cub)
 {
-	int	i;
-
-	i = -1;
 	cub->s.nbspr = 0;
 	ft_verify_errors(cub);
 	ft_init_sprite_allocations(cub);
