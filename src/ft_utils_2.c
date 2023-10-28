@@ -6,7 +6,7 @@
 /*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:08:17 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/10/27 21:38:35 by kmatos-s         ###   ########.fr       */
+/*   Updated: 2023/10/28 14:59:00 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,7 +73,7 @@ void	ft_swap(t_cub *cub)
 
 int	ft_has_texture_and_colors(t_cub *cub)
 {
-	if (!cub->no || !cub->so || !cub->we || !cub->ea || !cub->sp)
+	if (!cub->no || !cub->so || !cub->we || !cub->ea)
 	{
 		cub->err = 2;
 		return (0);

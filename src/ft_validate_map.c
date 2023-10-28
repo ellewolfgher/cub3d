@@ -6,7 +6,7 @@
 /*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/10/16 21:36:19 by kmatos-s          #+#    #+#             */
-/*   Updated: 2023/10/25 21:19:43 by kmatos-s         ###   ########.fr       */
+/*   Updated: 2023/10/28 14:58:35 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ static int	has_line_valid_map_chars(char *line)
 	while (line[i])
 	{
 		if (line[i] != ' ' && line[i] != '0' && line[i] != '1' \
-				&& line[i] != '2' && line[i] != 'N' && line[i] != 'S' \
+				&& line[i] != 'N' && line[i] != 'S' \
 				&& line[i] != 'E' && line[i] != 'W' && line[i] != '\n' \
 				&& line[i] != '\t')
 		{

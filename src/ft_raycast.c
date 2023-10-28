@@ -6,7 +6,7 @@
 /*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:08:12 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/10/27 22:43:57 by kmatos-s         ###   ########.fr       */
+/*   Updated: 2023/10/28 15:02:18 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,6 @@ void	ft_get_texture(t_cub *cub)
 	ft_xpm_to_texture(cub->so, DIR_SO, cub);
 	ft_xpm_to_texture(cub->we, DIR_WE, cub);
 	ft_xpm_to_texture(cub->ea, DIR_EA, cub);
-	ft_xpm_to_texture(cub->sp, DIR_SP, cub);
 }
 
 void	ft_xpm_to_texture(char *filename, int texture_id, t_cub *cub)
