@@ -6,7 +6,7 @@
 /*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:07:53 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/10/27 22:42:53 by kmatos-s         ###   ########.fr       */
+/*   Updated: 2023/10/28 11:38:02 by kmatos-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,9 +75,9 @@ void	ft_init_texture(t_cub *cub)
 	if (cub->ray.side == 0 && cub->ray.raydirx >= 0)
 		cub->t.texdir = DIR_SO;
 	if (cub->ray.side == 1 && cub->ray.raydiry < 0)
-		cub->t.texdir = DIR_WE;
-	if (cub->ray.side == 1 && cub->ray.raydiry >= 0)
 		cub->t.texdir = DIR_EA;
+	if (cub->ray.side == 1 && cub->ray.raydiry >= 0)
+		cub->t.texdir = DIR_WE;
 	if (cub->ray.side == 0)
 		cub->t.wallx = cub->ray.posy + cub->ray.perwalldist \
 						* cub->ray.raydiry;
