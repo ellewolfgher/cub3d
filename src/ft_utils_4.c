@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_utils_4.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
+/*   By: ewolfghe <ewolfghe@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/10/19 20:43:15 by kmatos-s          #+#    #+#             */
-/*   Updated: 2023/10/27 22:03:16 by kmatos-s         ###   ########.fr       */
+/*   Updated: 2023/10/28 20:19:50 by ewolfghe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,4 +51,26 @@ int	ft_is_number(const char *str)
 		i++;
 	}
 	return (1);
+}
+
+void	*ft_calloc(size_t nmemb, size_t size)
+{
+	void			*alloc;
+	int				over;
+	unsigned char	*ptr;
+
+	over = nmemb * size;
+	if (over == 0 || over / nmemb != size)
+		return (NULL);
+	alloc = (void *) malloc(over);
+	if (alloc == NULL)
+		return (NULL);
+	ptr = (unsigned char *) alloc;
+	size = 0;
+	while ((int)size < over)
+	{
+		ptr[size] = 0;
+		size++;
+	}
+	return (alloc);
 }

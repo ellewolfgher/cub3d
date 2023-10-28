@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_init.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
+/*   By: ewolfghe <ewolfghe@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:07:55 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/10/28 11:54:35 by kmatos-s         ###   ########.fr       */
+/*   Updated: 2023/10/28 20:16:54 by ewolfghe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,20 +81,11 @@ void	ft_init_dir(t_cub *cub)
 void	ft_init_sprite(t_cub *cub)
 {
 	int	i;
-	int	j;
 
 	i = -1;
 	cub->s.nbspr = 0;
 	ft_verify_errors(cub);
-	while (++i < cub->nblines)
-	{
-		j = -1;
-		while (++j < cub->sizeline)
-			if (cub->map[i][j] == '2')
-				cub->s.nbspr += 1;
-	}
 	ft_init_sprite_allocations(cub);
-	ft_init_sprite2(cub, 0, 0, 0);
 	ft_mlx(cub);
 }
 

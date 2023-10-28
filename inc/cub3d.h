@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
+/*   By: ewolfghe <ewolfghe@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:37:11 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/10/28 18:19:43 by kmatos-s         ###   ########.fr       */
+/*   Updated: 2023/10/28 20:19:25 by ewolfghe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -169,6 +169,7 @@ typedef struct s_cub
 int				ft_atoi2(const char *str, t_cub *cub);
 int				ft_atoi3(const char *str, t_cub *cub);
 void			ft_calc(t_cub *cub, int i);
+void			*ft_calloc(size_t nmemb, size_t size);
 int				ft_charinstr(char *str, char c);
 int				ft_check_save(char *str);
 int				ft_color_column(t_cub *cub);
@@ -195,7 +196,6 @@ void			ft_init_ray(t_cub *cub);
 void			ft_init_ray2(t_cub *cub);
 void			ft_init_ray3(t_cub *cub);
 void			ft_init_sprite(t_cub *cub);
-void			ft_init_sprite2(t_cub *cub, int i, int j, int k);
 void			ft_init_sprite_allocations(t_cub *cub);
 void			ft_init_texture(t_cub *cub);
 void			ft_ippray(t_cub *cub);

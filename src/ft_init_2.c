@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_init_2.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
+/*   By: ewolfghe <ewolfghe@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:07:53 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/10/28 11:38:02 by kmatos-s         ###   ########.fr       */
+/*   Updated: 2023/10/28 20:16:39 by ewolfghe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,22 +85,4 @@ void	ft_init_texture(t_cub *cub)
 		cub->t.wallx = cub->ray.posx + cub->ray.perwalldist \
 						* cub->ray.raydirx;
 	cub->t.wallx -= floor((cub->t.wallx));
-}
-
-void	ft_init_sprite2(t_cub *cub, int i, int j, int k)
-{
-	i = i - 1;
-	while (++i < cub->nblines)
-	{
-		j = -1;
-		while (++j < cub->sizeline)
-		{
-			if (cub->map[i][j] == '2')
-			{
-				cub->sxy[k].x = (double)i + 0.5;
-				cub->sxy[k].y = (double)j + 0.5;
-				k++;
-			}
-		}
-	}
 }

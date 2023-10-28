@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: k10nn <k10nn@student.42.fr>                +#+  +:+       +#+        */
+/*   By: ewolfghe <ewolfghe@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:08:25 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/10/27 20:32:33 by k10nn            ###   ########.fr       */
+/*   Updated: 2023/10/28 20:07:50 by ewolfghe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,7 +77,7 @@ void	ft_initialize_mlx(t_cub *cub)
 
 int	ft_handle_events_and_loop(t_cub *cub)
 {
-	mlx_hook(cub->data.mlx_win, 33, 1L << 17, ft_exit, cub);
+	mlx_hook(cub->data.mlx_win, 17, 1L << 17, ft_exit, cub);
 	mlx_hook(cub->data.mlx_win, 2, 1L << 0, ft_key_press, cub);
 	mlx_loop_hook(cub->data.mlx_ptr, ft_raycasting, cub);
 	mlx_hook(cub->data.mlx_win, 3, 1L << 1, ft_key_release, cub);

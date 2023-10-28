@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_parsing_map.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kmatos-s <kmatos-s@student.42sp.org.br>    +#+  +:+       +#+        */
+/*   By: ewolfghe <ewolfghe@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/25 11:08:00 by ewolfghe          #+#    #+#             */
-/*   Updated: 2023/10/25 20:46:43 by kmatos-s         ###   ########.fr       */
+/*   Updated: 2023/10/28 20:17:52 by ewolfghe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ int	ft_parse_map(char *file_content, t_cub *cub)
 	int		i;
 	char	**lines;
 
-	cub->map = malloc(sizeof(char *) * cub->nblines);
+	cub->map = ft_calloc(sizeof(char *), cub->nblines);
 	if (!cub->map)
 		return (0);
 	i = 0;
